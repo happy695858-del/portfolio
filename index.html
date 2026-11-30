@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김병재 — 마케팅 포트폴리오</title>
+
+  <!-- Unified Font: Pretendard -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- GSAP 3.13.0 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+
+  <style>
+    :root {
+      --mgn-paper: #efe8dc;
+      --mgn-night: #1f2a2b;
+      --mgn-ink: #2a2420;
+      --mgn-pen: #e0613a;
+      --mgn-h: 100svh;
+      --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--mgn-paper);
+      color: var(--mgn-ink);
+      font-family: var(--font-main);
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p, li, span, div { text-wrap: pretty; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px dashed var(--mgn-pen); outline-offset: 4px; border-radius: 6px; }
+
+    /* Editorial Typography */
+    .mgn-display { font-family: var(--font-main); font-weight: 800; line-height: 0.96; letter-spacing: -0.04em; }
+    .mgn-hand { font-family: var(--font-main); color: var(--mgn-pen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .mgn-p { font-size: clamp(14px, 1.08cqi, 16px); line-height: 1.78; color: var(--fg); margin: 0; }
+    .mgn-muted { color: var(--muted); }
+    .mgn-h2 { font-size: clamp(44px, 7cqi, 114px); margin: 0; color: var(--fg); }
+
+    /* Frameless Bullet Lists */
+    .b-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .b-list li {
+      position: relative; padding-left: 15px;
+      font-size: clamp(13.5px, 1.02cqi, 15px); line-height: 1.68; color: var(--fg);
+    }
+    .b-list li::before {
+      content: ""; position: absolute; left: 0; top: 0.65em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--mgn-pen);
+    }
+    .b-list li b { font-weight: 700; }
+
+    /* Sheets */
+    .mgn-root { position: relative; container-type: inline-size; isolation: isolate; overflow-x: clip; }
+    .mgn-sheet {
+      position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center;
+      min-height: var(--mgn-h);
+      padding: clamp(80px, 7.5cqi, 120px) clamp(20px, 5.5cqi, 96px) clamp(64px, 6cqi, 100px);
+      color: var(--fg);
+    }
+    .mgn-sheet[data-tone="paper"] {
+      --fg: var(--mgn-ink);
+      --muted: color-mix(in oklab, var(--mgn-ink) 58%, var(--mgn-paper));
+      --rule: color-mix(in oklab, var(--mgn-ink) 16%, var(--mgn-paper));
+      --media-bg: rgba(42, 36, 32, 0.055);
+      background: var(--mgn-paper);
+    }
+    .mgn-sheet[data-tone="night"] {
+      --fg: #ecebe7;
+      --muted: color-mix(in oklab, #ecebe7 62%, var(--mgn-night));
+      --rule: color-mix(in oklab, #ecebe7 16%, var(--mgn-night));
+      --media-bg: rgba(255, 255, 255, 0.07);
+    }
+    .mgn-sheet > * { width: 100%; }
+    .mgn-sheet-bg { position: absolute; inset: 0; z-index: -1; background: var(--mgn-night); pointer-events: none; }
+    .mgn-grain {
+      position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.45; mix-blend-mode: multiply;
+      background-image: radial-gradient(color-mix(in oklab, var(--mgn-ink) 9%, transparent) 0.6px, transparent 0.7px);
+      background-size: 5px 5px;
+    }
+    .mgn-sheet[data-tone="night"] .mgn-grain {
+      mix-blend-mode: screen;
+      background-image: radial-gradient(rgba(255,255,255,0.05) 0.6px, transparent 0.7px);
+    }
+
+    /* Pen Marks */
+    .mgn-mk { position: relative; display: inline-block; font-weight: 600; white-space: nowrap; }
+    .mgn-mark {
+      position: absolute; overflow: visible; pointer-events: none;
+      fill: none; stroke: var(--mgn-pen); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .mgn-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .mgn-ink { fill: none; stroke: var(--mgn-pen); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .mgn-write, .mgn-card-write { display: inline-block; }
+    .mgn-note-swap { display: inline-block; animation: mgn-swap 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes mgn-swap { from { opacity: 0; transform: translateY(6px); } }
+
+    .mgn-split { display: inline; }
+    .mgn-w { display: inline-block; white-space: nowrap; }
+    .mgn-c { display: inline-block; overflow: hidden; padding: 0.06em 0.01em 0.12em; margin: -0.06em -0.01em -0.12em; }
+    .mgn-ci { display: inline-block; will-change: transform; }
+
+    .mgn-hd { position: relative; display: inline-block; max-width: 100%; }
+    .mgn-uline { display: block; width: min(70%, 280px); height: auto; aspect-ratio: 300 / 26; margin-top: 0.14em; }
+    .mgn-uline path { fill: none; stroke: var(--mgn-pen); stroke-width: 2.2; stroke-linecap: round; }
+
+    /* Chrome */
+    .mgn-top { position: sticky; top: 0; height: 0; z-index: 50; mix-blend-mode: difference; pointer-events: none; }
+    .mgn-bar {
+      position: absolute; left: 0; right: 0; top: 0;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      padding: 16px clamp(20px, 5.5cqi, 96px) 14px; color: #fff; font-size: 12px; letter-spacing: 0.06em; pointer-events: auto;
+    }
+    .mgn-bar-right { justify-self: end; display: flex; align-items: baseline; gap: 12px; }
+    .mgn-bar-btn { position: relative; padding: 4px 12px; letter-spacing: 0.06em; font-weight: 500; }
+    .mgn-bar-btn .mgn-mark { stroke: #fff; opacity: 0; transition: opacity 0.25s; }
+    .mgn-bar-btn:hover .mgn-mark, .mgn-bar-btn:focus-visible .mgn-mark { opacity: 1; }
+    .mgn-bar-sec { font-size: 13px; font-weight: 600; min-width: 5ch; text-align: right; }
+    .mgn-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; transform-origin: 0 50%; transform: scaleX(0); opacity: 0.6; }
+
+    .mgn-hold { position: sticky; top: 0; height: 0; z-index: 60; }
+    .mgn-index {
+      position: absolute; left: 0; right: 0; top: 0; height: var(--mgn-h);
+      background: var(--mgn-paper); color: var(--mgn-ink);
+      display: flex; flex-direction: column; justify-content: safe center;
+      padding: 70px clamp(20px, 5.5cqi, 96px) 40px; overflow: auto;
+      clip-path: circle(0% at 50% 0%); visibility: hidden;
+      transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.7s;
+    }
+    .mgn-index[data-open="true"] {
+      clip-path: circle(150% at 50% 0%); visibility: visible;
+      transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
+    }
+    .mgn-index ol {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 1cqi, 16px) clamp(24px, 4cqi, 64px);
+    }
+    .mgn-index li button {
+      display: flex; align-items: baseline; gap: clamp(12px, 2cqi, 28px);
+      font-weight: 800; letter-spacing: -0.03em; font-size: clamp(24px, 3cqi, 46px); line-height: 1.15; text-align: left; color: var(--mgn-ink);
+    }
+    .mgn-index li button small { font-size: 0.4em; font-weight: 700; color: var(--mgn-pen); min-width: 2.2ch; }
+    .mgn-index li button .mgn-mk .mgn-draw { stroke-dashoffset: 1; transition: stroke-dashoffset 0.55s cubic-bezier(0.6, 0, 0.2, 1); }
+    .mgn-index li button:hover .mgn-draw, .mgn-index li button:focus-visible .mgn-draw { stroke-dashoffset: 0; }
+    .mgn-index-close { position: absolute; top: 16px; right: clamp(20px, 5.5cqi, 96px); font-size: 15px; font-weight: 700; color: var(--mgn-pen); }
+    .mgn-index-foot { margin-top: clamp(24px, 4cqi, 56px); font-size: 12px; letter-spacing: 0.06em; color: color-mix(in oklab, var(--mgn-ink) 60%, var(--mgn-paper)); }
+
+    /* Cover */
+    .mgn-cover { display: grid; place-items: center; overflow: hidden; padding-top: 64px; touch-action: pan-y; }
+    .mgn-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .mgn-cover-in { position: relative; display: flex; flex-direction: column; align-items: center; z-index: 2; }
+    .mgn-title {
+      display: flex; white-space: nowrap; font-size: clamp(54px, 14.5cqi, 240px);
+      color: var(--fg); margin: 0; position: relative; z-index: 1; line-height: 0.92; cursor: default;
+    }
+    .mgn-l { position: relative; display: inline-block; will-change: transform; }
+    .mgn-lc { display: inline-block; overflow: hidden; padding: 0.08em 0.015em 0.16em; margin: -0.08em -0.015em -0.16em; }
+    .mgn-li { display: inline-block; }
+    .mgn-orbit { position: absolute; left: 50%; top: 52%; width: 0; height: 0; pointer-events: none; }
+    .mgn-orbit svg { position: absolute; overflow: visible; left: 0; top: 0; }
+    .mgn-orbit-back { z-index: -1; }
+
+    .persona-strip {
+      margin-top: clamp(32px, 4cqi, 54px);
+      display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 4;
+    }
+    .persona-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+    .persona-link {
+      position: relative; padding: 4px 2px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.25s;
+    }
+    .persona-link:hover, .persona-link[data-active="true"] { color: var(--fg); font-weight: 700; }
+    .persona-link .mgn-draw { stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s cubic-bezier(0.6, 0, 0.2, 1); }
+    .persona-link[data-active="true"] .mgn-draw, .persona-link:hover .mgn-draw { stroke-dashoffset: 0; }
+    .persona-note { font-size: 14px; text-align: center; min-height: 1.5em; }
+
+    .mgn-cover-meta {
+      position: absolute; left: clamp(20px, 5.5cqi, 96px); right: clamp(20px, 5.5cqi, 96px); bottom: clamp(20px, 3cqi, 40px);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      font-size: 12px; letter-spacing: 0.06em; color: var(--muted); z-index: 2;
+    }
+    .mgn-hint { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--mgn-pen); }
+    .mgn-hint svg { width: 20px; height: 36px; animation: mgn-bob 2.2s ease-in-out infinite; }
+    @keyframes mgn-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+
+    /* Hello */
+    .mgn-two { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 6cqi, 100px); align-items: center; max-width: 1440px; margin: 0 auto; }
+    .mgn-traits { position: relative; width: 100%; max-width: 520px; aspect-ratio: 500 / 500; margin: 0 auto; overflow: visible; }
+    .mgn-portrait { position: absolute; left: 28%; top: 18%; width: 44%; height: 64%; }
+    .mgn-portrait-img { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: #ffffff; }
+    .mgn-portrait-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.03); transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .mgn-portrait:hover .mgn-portrait-img img { transform: scale(1.08); }
+    .portrait-fallback {
+      position: absolute; inset: 0; display: none; place-content: center; text-align: center;
+      padding: 16px; background: color-mix(in oklab, var(--mgn-ink) 6%, var(--mgn-paper)); gap: 8px;
+    }
+    .portrait-fallback strong { font-size: 26px; font-weight: 800; color: var(--mgn-pen); }
+    .portrait-fallback span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .portrait-upload-btn { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--mgn-pen); text-decoration: underline; cursor: pointer; }
+    .mgn-trait { position: absolute; transform: translate(-50%, -50%); font-size: clamp(13px, 1.35cqi, 18px); white-space: nowrap; }
+
+    .hello-lead {
+      margin: clamp(18px, 2.2cqi, 28px) 0 0;
+      font-size: clamp(18px, 1.8cqi, 24px); font-weight: 700; line-height: 1.5; letter-spacing: -0.025em; color: var(--fg);
+    }
+    .hello-lead em { font-style: normal; color: var(--mgn-pen); }
+
+    .open-kpi-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;
+      margin-top: clamp(26px, 3cqi, 38px); padding-top: 22px; border-top: 1px solid var(--rule);
+    }
+    .open-kpi strong { display: block; font-size: clamp(18px, 1.7cqi, 24px); font-weight: 800; letter-spacing: -0.03em; color: var(--mgn-pen); }
+    .open-kpi span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    /* Background & Open Pentagon Radar */
+    .mgn-edu { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: clamp(32px, 6cqi, 100px); max-width: 1440px; margin: 0 auto; align-items: center; }
+    .mgn-edu-list { list-style: none; padding: 0; margin: clamp(26px, 3.2cqi, 44px) 0 0; display: grid; gap: clamp(18px, 2cqi, 26px); }
+    .mgn-edu-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; }
+    .mgn-edu-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mgn-pen); transform: translateY(-2px); }
+    .mgn-edu-t { font-weight: 700; font-size: clamp(15px, 1.2cqi, 18px); }
+    .mgn-edu-s { font-size: clamp(13px, 1cqi, 14.5px); color: var(--muted); margin-top: 4px; line-height: 1.55; }
+    .radar-open-block h3 { font-size: clamp(24px, 2.6cqi, 36px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 6px; }
+    .radar-wrap { width: 100%; max-width: 380px; margin: 14px auto 0; }
+
+    /* Toolkit & Failure Log */
+    .mgn-skills { max-width: 1440px; margin: 0 auto; }
+    .mgn-skills-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: clamp(32px, 6cqi, 100px); align-items: end; }
+    .mgn-tools { position: relative; display: flex; flex-wrap: wrap; gap: clamp(10px, 1.2cqi, 16px); margin-top: clamp(24px, 3cqi, 40px); padding: 14px 18px; width: max-content; max-width: 100%; }
+    .mgn-tool {
+      position: relative; padding: 0 16px; min-width: clamp(58px, 5cqi, 72px); height: clamp(48px, 4.4cqi, 58px);
+      border-radius: 22%; display: grid; place-items: center; font-weight: 700; font-size: 13px; letter-spacing: -0.02em;
+      box-shadow: 0 10px 22px -14px rgba(0,0,0,0.55); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.3);
+    }
+    .mgn-tool:hover, .mgn-tool:focus-visible, .mgn-tool[data-on="true"] { transform: translateY(-8px) rotate(-5deg) scale(1.06); }
+    .mgn-tool-note { min-height: 2.6em; margin-top: 10px; font-size: clamp(15px, 1.3cqi, 19px); padding-left: 16px; line-height: 1.55; }
+    .mgn-books { position: relative; justify-self: center; width: min(100%, 330px); }
+    .mgn-books > svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .mgn-books-note { position: absolute; right: -4%; top: -8%; font-size: 15px; transform: rotate(5deg); text-align: right; }
+
+    .mgn-skills-low {
+      display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+      gap: clamp(32px, 6cqi, 100px); margin-top: clamp(44px, 5.5cqi, 76px); align-items: start;
+    }
+    .failure-tabs-open { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+    .failure-tab-link { position: relative; font-size: 14px; font-weight: 500; color: var(--muted); padding: 4px 0; transition: color 0.2s; }
+    .failure-tab-link:hover, .failure-tab-link[data-active="true"] { color: var(--fg); font-weight: 700; }
+    .failure-tab-link[data-active="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--mgn-pen); }
+    .failure-open-detail { padding-top: 20px; }
+
+    /* Projects Deal — Apple-Style Folders */
+    .mgn-deal { display: block; height: calc(var(--mgn-h) * 2.0); padding: 0; }
+    .mgn-deal-stage {
+      position: sticky; top: 0; height: var(--mgn-h); min-height: 540px;
+      display: flex; flex-direction: column;
+      padding: clamp(72px, 7.5cqi, 116px) clamp(20px, 5.5cqi, 96px) clamp(32px, 4cqi, 56px);
+      overflow: hidden;
+    }
+    .mgn-deal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .mgn-row {
+      position: relative; flex: 1; display: flex; justify-content: center; align-items: center;
+      gap: clamp(16px, 2.8cqi, 44px); flex-wrap: nowrap; min-height: 0;
+    }
+    .mgn-card { position: relative; flex: none; width: clamp(114px, 13.6cqi, 182px); display: flex; flex-direction: column; align-items: center; will-change: transform; }
+    .mgn-card > button {
+      display: block; width: 100%;
+      transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.2, 1.2);
+    }
+    .mgn-card > button:hover, .mgn-card > button:focus-visible { transform: translateY(-10px) scale(1.05); }
+    .mgn-card-label { margin-top: 14px; font-size: clamp(13.5px, 1.1cqi, 15.5px); font-weight: 700; color: #ecebe7; text-align: center; letter-spacing: -0.015em; }
+    .mgn-card-sub { margin-top: 3px; font-size: 11.5px; color: var(--muted); text-align: center; }
+    .mgn-card-tag {
+      position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) rotate(-3deg);
+      font-size: clamp(13px, 1.15cqi, 16px); white-space: nowrap; display: flex; flex-direction: column; align-items: center;
+    }
+    .mgn-card-tag svg { width: 20px; height: 24px; }
+    .mgn-card:nth-child(even) .mgn-card-tag { transform: translateX(-50%) rotate(3deg); }
+
+    .apple-folder-wrap {
+      position: relative; width: 100%; aspect-ratio: 120 / 98;
+      filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.45));
+    }
+    .apple-folder-wrap svg.folder-shell { width: 100%; height: 100%; display: block; overflow: visible; }
+    .apple-folder-icon {
+      position: absolute; left: 50%; top: 61%;
+      transform: translate(-50%, -50%);
+      width: 34%; height: 40%;
+      color: #ffffff; display: grid; place-items: center;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.22));
+    }
+    .apple-folder-icon svg { width: 100%; height: 100%; }
+
+    /* Case Studies */
+    .case-shell { max-width: 1380px; margin: 0 auto; display: grid; gap: clamp(32px, 4cqi, 52px); }
+
+    .case-top-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--rule);
+    }
+    .case-title-group { display: flex; align-items: center; gap: clamp(16px, 2.2cqi, 26px); }
+    .case-folder-mini {
+      position: relative; flex: none; width: clamp(64px, 6.8cqi, 86px); aspect-ratio: 120 / 98;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
+    }
+    .case-folder-mini svg.folder-shell { width: 100%; height: 100%; display: block; }
+    .case-folder-mini .apple-folder-icon { width: 34%; height: 40%; top: 61%; }
+
+    .mgn-eyebrow { font-size: clamp(13px, 1.15cqi, 16px); margin-bottom: 4px; }
+    .mgn-case-title { font-size: clamp(32px, 4.4cqi, 64px); margin: 0; color: var(--fg); line-height: 1.06; }
+
+    .mgn-stats { display: flex; flex-wrap: wrap; gap: clamp(18px, 2.6cqi, 36px); }
+    .mgn-stat { display: flex; align-items: center; gap: 10px; }
+    .mgn-stat-n { font-size: clamp(22px, 2.3cqi, 34px); font-weight: 800; padding: 0.08em 0.34em; white-space: nowrap; }
+    .mgn-stat-l { font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 9.5em; }
+
+    /* Precision Symmetrical 2-Column Reading Grid */
+    .case-reading-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 5.2cqi, 78px);
+      align-items: stretch;
+    }
+    .case-col-left, .case-col-right {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .case-col-top { display: grid; gap: 18px; }
+
+    .mgn-challenge {
+      position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px; align-items: baseline;
+    }
+    .mgn-challenge-l { font-size: 14px; white-space: nowrap; padding: 2px 6px; }
+    .mgn-challenge-t { font-size: 15px; font-weight: 700; line-height: 1.55; color: var(--fg); }
+
+    .strategy-open-list { display: grid; border-top: 1px solid var(--rule); }
+    .strategy-open-row {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline;
+      padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 14px;
+    }
+    .strategy-open-tag { font-weight: 700; color: var(--mgn-pen); white-space: nowrap; }
+    .strategy-open-act { color: var(--fg); line-height: 1.5; }
+    .strategy-open-met { font-weight: 800; color: var(--fg); white-space: nowrap; }
+
+    .retro-open { padding-top: 18px; border-top: 1px solid var(--rule); }
+    .retro-open-title { font-size: 13px; font-weight: 700; color: var(--mgn-pen); margin-bottom: 10px; }
+
+    /* Right Column: A/B Simulator + Before/After */
+    .ab-open { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+    .ab-open-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .ab-open-tag { font-size: 13px; font-weight: 700; color: var(--mgn-pen); }
+    .ab-reset { font-size: 12px; color: var(--muted); text-decoration: underline; }
+    .ab-question { font-size: 15px; font-weight: 700; margin: 8px 0 12px; line-height: 1.5; }
+    .ab-rows { display: grid; }
+    .ab-row-btn {
+      position: relative; width: 100%; text-align: left; padding: 11px 4px;
+      border-bottom: 1px solid var(--rule);
+      display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: baseline;
+      transition: opacity 0.25s;
+    }
+    .ab-row-btn:last-child { border-bottom: 0; }
+    .ab-row-btn:hover:not(:disabled) .ab-row-title { color: var(--mgn-pen); }
+    .ab-row-btn[data-picked="true"][data-winner="false"] { opacity: 0.48; }
+    .ab-radio { font-size: 14px; font-weight: 700; color: var(--mgn-pen); }
+    .ab-row-title { font-size: 14px; font-weight: 700; transition: color 0.2s; }
+    .ab-row-desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .ab-row-metric { font-size: 13px; font-weight: 700; color: var(--mgn-pen); white-space: nowrap; }
+    .ab-insight { display: none; padding: 12px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--fg); }
+    .ab-insight[data-open="true"] { display: block; animation: mgn-swap 0.3s ease; }
+
+    .ba-open-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding-top: 4px; }
+    .ba-open-col:first-child { padding-right: 16px; border-right: 1px solid var(--rule); }
+    .ba-open-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); }
+    .ba-open-col.is-after .ba-open-tag { color: var(--mgn-pen); }
+    .ba-open-metric { font-size: clamp(16px, 1.5cqi, 20px); font-weight: 800; letter-spacing: -0.025em; margin: 4px 0 12px; color: var(--fg); }
+    .ba-open-col.is-after .ba-open-metric { color: var(--mgn-pen); }
+    .ba-open-col .b-list { gap: 8px; }
+    .ba-open-col .b-list li { font-size: 13px; line-height: 1.55; }
+
+    /* Full-Width Evidence Photo Row — Zero Cropping (object-fit: contain) */
+    .evidence-row-section { padding-top: 4px; }
+    .ev-single-row { display: grid; gap: clamp(16px, 2cqi, 26px); }
+    .ev-single-row[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ev-single-row[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .ev-item { display: grid; gap: 10px; }
+    .ev-media {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      border-radius: 16px; padding: 10px;
+      background: var(--media-bg);
+      display: grid; place-items: center;
+      cursor: zoom-in;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease;
+    }
+    .ev-item:hover .ev-media { transform: translateY(-6px) scale(1.012); }
+    .ev-media img {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 8px;
+    }
+    .ev-placeholder {
+      position: absolute; inset: 0; display: none; place-content: center; text-align: center;
+      padding: 16px; gap: 6px; cursor: pointer;
+    }
+    .ev-placeholder span { font-size: 12px; color: var(--muted); }
+    .ev-placeholder b { font-size: 13px; color: var(--mgn-pen); text-decoration: underline; }
+    .ev-cap { font-size: 13.5px; font-weight: 600; color: var(--fg); padding-left: 4px; }
+
+    /* Lightbox */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 20, 21, 0.88); backdrop-filter: blur(5px);
+      z-index: 100; display: none; place-items: center; padding: 24px;
+    }
+    .lightbox-backdrop[data-open="true"] { display: grid; }
+    .lightbox-inner { max-width: 960px; width: 100%; display: grid; gap: 12px; justify-items: center; }
+    .lightbox-inner img { max-height: 82vh; width: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .lightbox-cap { color: #f0eee9; font-size: 14px; font-weight: 600; text-align: center; }
+    .lightbox-close { position: fixed; top: 20px; right: 26px; color: #fff; font-size: 15px; font-weight: 700; }
+
+    /* Thanks */
+    .mgn-thanks { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 6cqi, 100px); align-items: center; max-width: 1440px; margin: 0 auto; min-height: calc(var(--mgn-h) - 220px); }
+    .mgn-thanks-title { font-size: clamp(54px, 7.5cqi, 128px); margin: 0; color: var(--fg); }
+    .mgn-letter { font-size: clamp(16px, 1.45cqi, 21px); line-height: 1.8; max-width: 30em; justify-self: end; color: var(--fg); }
+    .mgn-letter p { margin: 0 0 1em; }
+    .mgn-signature { position: relative; display: inline-block; font-size: 1.25em; font-weight: 800; color: var(--mgn-pen); margin-top: 0.4em; }
+    .mgn-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      padding-top: clamp(36px, 5cqi, 64px); margin-top: clamp(36px, 5cqi, 64px);
+      border-top: 1px solid var(--rule); font-size: 12px; letter-spacing: 0.06em; color: var(--muted);
+      max-width: 1440px; margin-left: auto; margin-right: auto;
+    }
+    .mgn-foot button { font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--mgn-pen); display: flex; align-items: center; gap: 6px; }
+
+    @container (max-width: 880px) {
+      .mgn-two, .mgn-edu, .mgn-skills-top, .mgn-skills-low, .case-reading-grid, .mgn-thanks { grid-template-columns: minmax(0, 1fr); }
+      .mgn-books { justify-self: start; width: min(80%, 320px); }
+      .mgn-letter { justify-self: start; }
+      .open-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mgn-row { flex-wrap: wrap; align-content: center; gap: 36px 24px; }
+      .mgn-card { width: clamp(104px, 26cqi, 152px); }
+      .ev-single-row[data-cols="2"], .ev-single-row[data-cols="3"] { grid-template-columns: 1fr; }
+      .ba-open-grid { grid-template-columns: 1fr; }
+      .ba-open-col:first-child { padding-right: 0; border-right: 0; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+    }
+    @container (max-width: 520px) {
+      .mgn-bar { grid-template-columns: auto 1fr; font-size: 11px; }
+      .mgn-bar > :first-child { display: none; }
+      .mgn-bar > :nth-child(2) { justify-self: start; }
+      .mgn-bar-name { display: none; }
+      .mgn-index ol { grid-template-columns: minmax(0, 1fr); }
+      .mgn-card { width: 32cqi; }
+      .mgn-card-tag { display: none; }
+      .strategy-open-row { grid-template-columns: 1fr; gap: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mgn-deal { height: auto; }
+      .mgn-deal-stage { position: relative; height: auto; min-height: var(--mgn-h); }
+      .mgn-hint svg, .mgn-note-swap { animation: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="app" class="mgn-root">
+  <!-- Top Bar -->
+  <div class="mgn-top">
+    <div class="mgn-bar">
+      <span>2026</span>
+      <button class="mgn-bar-btn" id="toc-open-btn" aria-expanded="false" aria-haspopup="true">
+        Selected Work
+        <span class="mgn-mark-host" data-mark="oval" data-seed="4" data-padx="2" data-pady="2"></span>
+      </button>
+      <span class="mgn-bar-right">
+        <span class="mgn-bar-name">김병재</span>
+        <span class="mgn-bar-sec" id="bar-sec-label">cover</span>
+      </span>
+      <span class="mgn-progress" id="scroll-progress"></span>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="mgn-hold">
+    <nav class="mgn-index" id="toc-overlay" data-open="false" aria-hidden="true" aria-label="목차">
+      <button class="mgn-index-close" id="toc-close-btn">close ×</button>
+      <ol id="toc-list"></ol>
+      <div class="mgn-index-foot">Selected Work — 김병재 (2026.11)</div>
+    </nav>
+  </div>
+
+  <!-- Sheet 1: Cover -->
+  <section class="mgn-sheet mgn-cover" data-tone="paper" data-sheet="cover" data-label="cover">
+    <div class="mgn-grain" aria-hidden="true"></div>
+    <canvas id="ink-canvas" class="mgn-canvas" aria-hidden="true"></canvas>
+
+    <div class="mgn-cover-in">
+      <h1 class="mgn-display mgn-title" id="cover-title" aria-label="Portfolio"></h1>
+
+      <div class="persona-strip">
+        <div class="persona-links" id="persona-pills" role="group" aria-label="채용 직무 타겟팅 필터">
+          <button class="persona-link" data-persona="all" data-active="true">
+            <span class="mgn-mk">전체 보기<span class="mgn-mark-host" data-mark="under" data-seed="51" data-padx="1" data-pady="6"></span></span>
+          </button>
+          <button class="persona-link" data-persona="performance" data-active="false">
+            <span class="mgn-mk">퍼포먼스 · 데이터<span class="mgn-mark-host" data-mark="under" data-seed="52" data-padx="1" data-pady="6"></span></span>
+          </button>
+          <button class="persona-link" data-persona="brand" data-active="false">
+            <span class="mgn-mk">콘텐츠 · 브랜딩<span class="mgn-mark-host" data-mark="under" data-seed="53" data-padx="1" data-pady="6"></span></span>
+          </button>
+          <button class="persona-link" data-persona="growth" data-active="false">
+            <span class="mgn-mk">그로스 · 이벤트 · MD<span class="mgn-mark-host" data-mark="under" data-seed="54" data-padx="1" data-pady="6"></span></span>
+          </button>
+        </div>
+        <div class="persona-note mgn-hand" id="persona-note" aria-live="polite">
+          핵심 마케팅 프로젝트 5선의 조회수·매출·리텐션 성과를 순서대로 정리했습니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="mgn-cover-meta">
+      <span>Seoul — 2026</span>
+      <span class="mgn-hint" aria-hidden="true">
+        scroll
+        <svg viewBox="0 0 22 40" class="mgn-ink">
+          <path d="M11 2c-6 6 6 10 0 16s6 10 0 18" />
+          <path d="M5 31l6 7 6-7" />
+        </svg>
+      </span>
+      <span>Marketing Portfolio</span>
+    </div>
+  </section>
+
+  <!-- Sheet 2: Hello -->
+  <section class="mgn-sheet" data-tone="paper" data-sheet="hello" data-label="hello">
+    <div class="mgn-grain" aria-hidden="true"></div>
+    <div class="mgn-two">
+      <div class="mgn-traits" data-ink id="traits-stage">
+        <div class="mgn-portrait" id="portrait-box">
+          <div class="mgn-portrait-img">
+            <img id="profile-photo-img" src="profile.jpg" alt="김병재 프로필 사진" />
+            <div class="portrait-fallback" id="portrait-fallback">
+              <strong>KBJ</strong>
+              <span>같은 폴더에 <b>profile.jpg(또는 .png)</b>를 두거나 클릭해 선택하세요.</span>
+              <label class="portrait-upload-btn">
+                사진 불러오기
+                <input type="file" id="photo-file-input" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+          </div>
+          <span class="mgn-mark-host" data-mark="box" data-seed="21" data-padx="10" data-pady="10"></span>
+          <span class="mgn-mark-host" data-mark="box" data-seed="22" data-padx="16" data-pady="16"></span>
+        </div>
+        <div id="traits-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
+      </div>
+
+      <div>
+        <div class="mgn-hd">
+          <h2 class="mgn-display mgn-h2" data-split="안녕하세요.">안녕하세요.</h2>
+          <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+            <path class="mgn-morph mgn-draw" pathLength="1" data-seed="10"></path>
+          </svg>
+        </div>
+
+        <p class="hello-lead">
+          저는 <em>데이터로 병목을 찾고, 실행으로 숫자를 바꾸는</em> 마케터 김병재입니다.
+        </p>
+
+        <ul class="b-list" id="hello-bio" style="margin-top:20px;" data-ink></ul>
+
+        <div class="open-kpi-row">
+          <div class="open-kpi"><strong>194만+ · 258.8배</strong><span>유튜브 숏폼 채널 ‘스별’<br>조회수 및 노출 성장</span></div>
+          <div class="open-kpi"><strong>58,350회 · 271%</strong><span>KAT 44기 총 조회수<br>및 유튜브 KPI</span></div>
+          <div class="open-kpi"><strong>143%</strong><span>KAT 46기 5주 매출<br>1차 KPI 달성률</span></div>
+          <div class="open-kpi"><strong>특별상</strong><span>GBT학부 캡스톤<br>성장 리포트</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 3: Background -->
+  <section class="mgn-sheet" data-tone="paper" data-sheet="education" data-label="background">
+    <div class="mgn-grain" aria-hidden="true"></div>
+    <div class="mgn-edu">
+      <div>
+        <div class="mgn-hd">
+          <h2 class="mgn-display mgn-h2" data-split="Background">Background</h2>
+          <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+            <path class="mgn-morph mgn-draw" pathLength="1" data-seed="11"></path>
+          </svg>
+        </div>
+        <ul class="mgn-edu-list" data-ink>
+          <li>
+            <div>
+              <div class="mgn-edu-t">GBT학부 캡스톤 디자인 특별상</div>
+              <div class="mgn-edu-s">졸업프로젝트 ‘지구별 6부작’ · 우리 아이 성장 리포트 리텐션 모델 (2026.03 – 2026.06)</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="mgn-edu-t">한국대학생인재협회 (KAT) 46기 영업MD</div>
+              <div class="mgn-edu-s">바이럴·체험 부스·페르소나 공구 및 B2B 영업 · 5주 매출 1,536,500원 (2025.12 – 2026.02)</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="mgn-edu-t"><span class="mgn-mk">한국대학생인재협회 (KAT) 44기 숏폼마케팅<span class="mgn-mark-host" data-mark="oval" data-seed="32" data-padx="10" data-pady="5"></span></span></div>
+              <div class="mgn-edu-s">‘이십춘기’ 리브랜딩 &amp; 썸네일 CTR 최적화 · 멀티플랫폼 총 조회수 58,350회 · 유튜브 43,364회 (2025.06 – 2025.08)</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="mgn-edu-t">
+                <span class="mgn-mk">스포츠 마케팅 동아리 TRIZE’S<span class="mgn-mark-host" data-mark="oval" data-seed="33" data-padx="10" data-pady="5"></span></span> 부회장 · 홍보팀장
+              </div>
+              <div class="mgn-edu-s">유튜브 숏폼 채널 ‘스별’ 기획·운영(누적 조회수 197.3만·구독자 562명) / EPL 골든벨 총괄 / 후원사 촬영 리드 (2025.03 – 현재)</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="radar-open-block" data-ink>
+        <h3>역량 분포</h3>
+        <p class="mgn-p mgn-muted" style="font-size:13.5px;">
+          프로젝트 전반에서 검증된 5대 핵심 마케팅 역량의 균형입니다.
+        </p>
+        <div class="radar-wrap" id="pentagon-radar-host"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 4: Toolkit & Failure Log -->
+  <section class="mgn-sheet" data-tone="paper" data-sheet="skills" data-label="toolkit">
+    <div class="mgn-grain" aria-hidden="true"></div>
+    <div class="mgn-skills">
+      <div class="mgn-skills-top">
+        <div>
+          <div class="mgn-hd">
+            <h2 class="mgn-display mgn-h2" data-split="Toolkit">Toolkit</h2>
+            <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+              <path class="mgn-morph mgn-draw" pathLength="1" data-seed="12"></path>
+            </svg>
+          </div>
+          <div class="mgn-tools" id="tool-list" data-ink>
+            <span class="mgn-mark-host" data-mark="oval" data-seed="13" data-padx="8" data-pady="8"></span>
+          </div>
+          <div class="mgn-tool-note mgn-hand" aria-live="polite">
+            <span id="tool-note-text" class="mgn-note-swap">툴 아이콘을 클릭하거나 마우스를 올리면 실전 활용 사례가 표시됩니다</span>
+          </div>
+        </div>
+
+        <div class="mgn-books" data-ink>
+          <div id="book-stack-host"></div>
+          <div class="mgn-books-note mgn-hand">실전 프로젝트 핵심 프레임워크</div>
+        </div>
+      </div>
+
+      <div class="mgn-skills-low">
+        <div>
+          <div class="mgn-hand" style="font-size:14px; margin-bottom:6px;">Failure &amp; Pivot Log</div>
+          <h3 class="mgn-display" style="font-size:clamp(26px, 3cqi, 38px); margin:0 0 12px;">실패에서 도출한<br>실무 원칙</h3>
+          <ul class="b-list">
+            <li>초기 가설이 빗나간 지점을 투명하게 복기합니다.</li>
+            <li>실패 원인을 구조화해 다음 실행의 기준으로 삼습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="failure-tabs-open" id="failure-tabs"></div>
+          <div class="failure-open-detail" id="failure-detail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 5: Projects Deal (Apple-Style Folders) -->
+  <section class="mgn-sheet mgn-deal" data-tone="night" data-sheet="projects" data-label="projects">
+    <div class="mgn-sheet-bg" data-morph="true"></div>
+    <div class="mgn-grain" aria-hidden="true"></div>
+    <div class="mgn-deal-stage">
+      <div class="mgn-deal-head">
+        <div class="mgn-hd">
+          <h2 class="mgn-display mgn-h2" data-split="Projects.">Projects.</h2>
+          <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+            <path class="mgn-morph mgn-draw" pathLength="1" data-seed="14"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mgn-row" id="deal-row"></div>
+    </div>
+  </section>
+
+  <!-- Dynamic Case Studies Mount Point -->
+  <div id="case-studies-mount"></div>
+
+  <!-- Sheet Last: Thank You -->
+  <section class="mgn-sheet" data-tone="night" data-sheet="thanks" data-label="thank you">
+    <div class="mgn-sheet-bg" data-morph="true"></div>
+    <div class="mgn-grain" aria-hidden="true"></div>
+    <div class="mgn-thanks">
+      <div>
+        <div class="mgn-hd">
+          <h2 class="mgn-display mgn-thanks-title" data-split="Thank you">Thank you</h2>
+          <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+            <path class="mgn-morph mgn-draw" pathLength="1" data-seed="16"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="mgn-letter" data-ink>
+        <p>끝까지 읽어주셔서 진심으로 감사합니다.</p>
+        <p>
+          유튜브 조회수 정체 구간에서 CTR 병목을 찾아내거나, 현장 관찰과 타깃 분석으로 매출 KPI 143%와 탈락 없는 몰입 이벤트를 설계한 경험처럼, 저는 언제나 <b>“데이터에서 문제를 찾고, 실행으로 숫자를 바꾸는 마케터”</b>로 성장해 왔습니다.
+        </p>
+        <p>
+          실패의 원인을 회피하지 않고 다음 실험의 가설로 바꾸는 태도로, 합류하는 팀에 빠르게 기여하겠습니다.
+        </p>
+        <span class="mgn-signature">
+          <span class="mgn-write">김병재 드림</span>
+          <span class="mgn-mark-host" data-mark="under" data-seed="82" data-padx="2" data-pady="7"></span>
+        </span>
+      </div>
+    </div>
+
+    <footer class="mgn-foot">
+      <span>Marketing Portfolio 2026.11</span>
+      <span>김병재</span>
+      <button id="back-to-top-btn">
+        back to top
+        <svg viewBox="0 0 16 22" width="14" height="20" class="mgn-ink" aria-hidden="true">
+          <path d="M8 20C6 14 10 8 8 3" />
+          <path d="M3 8l5-5 5 5" />
+        </svg>
+      </button>
+    </footer>
+  </section>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-backdrop" id="lightbox-modal" data-open="false" role="dialog" aria-modal="true" aria-label="증빙 자료 확대">
+  <button class="lightbox-close" id="lightbox-close-btn">close ×</button>
+  <div class="lightbox-inner">
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* =========================================================
+     1. PEN MARK GEOMETRY UTILITIES
+     ========================================================= */
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const r1 = (n) => (Math.round(n * 10) / 10).toString();
+  const pad2 = (n) => (n < 10 ? "0" : "") + n;
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function rand(seed) {
+    let s = (Math.floor(seed * 9973) ^ 0x9e3779b9) >>> 0;
+    return () => {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function smoothPath(pts) {
+    if (pts.length < 2) return "";
+    let d = "M" + r1(pts[0][0]) + " " + r1(pts[0][1]);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += "C" + r1(c1[0]) + " " + r1(c1[1]) + " " + r1(c2[0]) + " " + r1(c2[1]) + " " + r1(p2[0]) + " " + r1(p2[1]);
+    }
+    return d;
+  }
+  function ovalPath(w, h, seed) {
+    const R = rand(seed), cx = w / 2, cy = h / 2, rx = Math.max(4, w / 2 - 3), ry = Math.max(4, h / 2 - 3);
+    const start = -2.5 + R() * 0.6, sweep = Math.PI * 2 * (1.1 + R() * 0.08), pts = [];
+    for (let i = 0; i <= 28; i++) {
+      const t = i / 28, a = start + sweep * t, k = 1.04 - 0.09 * t + (R() - 0.5) * 0.03;
+      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k + (t - 0.5) * 2]);
+    }
+    return smoothPath(pts);
+  }
+  function underlinePath(w, h, seed) {
+    const R = rand(seed), y = h - 4, pts = [];
+    for (let i = 0; i <= 8; i++) pts.push([2 + ((w - 4) * i) / 8, y + Math.sin(i * 1.3 + R() * 2) * 1.2 - i * 0.2]);
+    const end = pts[pts.length - 1];
+    return smoothPath(pts) + "Q" + r1(end[0] + 3) + " " + r1(end[1] + 1.5) + " " + r1(end[0] - 6) + " " + r1(y + 2.6) + "L" + r1(w * (0.6 - R() * 0.2)) + " " + r1(y + 3.2 + R());
+  }
+  function boxPath(w, h, seed) {
+    const R = rand(seed), j = () => (R() - 0.5) * 4, o = 6;
+    return `M${r1(-o + j())} ${r1(2 + j())}L${r1(w + o + j())} ${r1(j())}M${r1(w - 2 + j())} ${r1(-o + j())}L${r1(w + j())} ${r1(h + o + j())}M${r1(w + o + j())} ${r1(h - 2 + j())}L${r1(-o + j())} ${r1(h + j())}M${r1(2 + j())} ${r1(h + o + j())}L${r1(j())} ${r1(-o + j())}`;
+  }
+  function arrowPaths(a, b, bend = 0.2, head = 9) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const c = [(a[0] + b[0]) / 2 - (dy / len) * len * bend, (a[1] + b[1]) / 2 + (dx / len) * len * bend];
+    const shaft = "M" + r1(a[0]) + " " + r1(a[1]) + "Q" + r1(c[0]) + " " + r1(c[1]) + " " + r1(b[0]) + " " + r1(b[1]);
+    const ang = Math.atan2(b[1] - c[1], b[0] - c[0]), s = 0.5;
+    const h1 = [b[0] - Math.cos(ang - s) * head, b[1] - Math.sin(ang - s) * head];
+    const h2 = [b[0] - Math.cos(ang + s) * head, b[1] - Math.sin(ang + s) * head];
+    return { shaft, head: "M" + r1(h1[0]) + " " + r1(h1[1]) + "L" + r1(b[0]) + " " + r1(b[1]) + "L" + r1(h2[0]) + " " + r1(h2[1]) };
+  }
+  function underlineMorph(w, seed) {
+    const R = rand(seed), n = 14, zig = [], swoosh = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      zig.push([4 + (w - 8) * t, 12 + (i % 2 ? -7 : 7) * (0.6 + R() * 0.5)]);
+      swoosh.push([4 + (w - 8) * t, 15 - Math.sin(t * Math.PI) * 6 - t * 4]);
+    }
+    return { from: smoothPath(zig), to: smoothPath(swoosh) };
+  }
+  function sparklePath(cx, cy, r) {
+    const k = r * 0.22;
+    return `M${r1(cx)} ${r1(cy - r)}C${r1(cx + k * 0.4)} ${r1(cy - k)} ${r1(cx + k)} ${r1(cy - k * 0.4)} ${r1(cx + r)} ${r1(cy)}C${r1(cx + k)} ${r1(cy + k * 0.4)} ${r1(cx + k * 0.4)} ${r1(cy + k)} ${r1(cx)} ${r1(cy + r)}C${r1(cx - k * 0.4)} ${r1(cy + k)} ${r1(cx - k)} ${r1(cy + k * 0.4)} ${r1(cx - r)} ${r1(cy)}C${r1(cx - k)} ${r1(cy - k * 0.4)} ${r1(cx - k * 0.4)} ${r1(cy - k)} ${r1(cx)} ${r1(cy - r)}Z`;
+  }
+  function heartPath(cx, cy, r) {
+    const s = r / 10, p = (x, y) => r1(cx + x * s) + " " + r1(cy + y * s);
+    return `M${p(0, -3.5)}C${p(2, -9)} ${p(10, -8)} ${p(10, -2)}C${p(10, 3)} ${p(4, 6.5)} ${p(0, 10)}C${p(-4, 6.5)} ${p(-10, 3)} ${p(-10, -2)}C${p(-10, -8)} ${p(-2, -9)} ${p(0, -3.5)}Z`;
+  }
+  function handLine(x1, x2, y, seed) {
+    const R = rand(seed), n = Math.max(2, Math.round((x2 - x1) / 22)), pts = [];
+    for (let i = 0; i <= n; i++) pts.push([x1 + ((x2 - x1) * i) / n, y + (R() - 0.5) * 3]);
+    return smoothPath(pts);
+  }
+  function orbitPoint(t, rx, ry, tilt) {
+    const a = t * Math.PI * 2, x0 = Math.cos(a) * rx, y0 = Math.sin(a) * ry, c = Math.cos(tilt), s = Math.sin(tilt);
+    return { x: x0 * c - y0 * s, y: x0 * s + y0 * c, front: Math.sin(a) > 0 };
+  }
+  function parseMarkedHTML(text, seedBase = 100) {
+    let i = 0;
+    return text.replace(/\*([^*]+)\*|\[([^\]]+)\]/g, (_, u, o) => {
+      i++;
+      if (u !== undefined) return `<span class="mgn-mk">${u}<span class="mgn-mark-host" data-mark="under" data-seed="${seedBase + i}" data-padx="1" data-pady="6"></span></span>`;
+      return `<span class="mgn-mk">${o}<span class="mgn-mark-host" data-mark="oval" data-seed="${seedBase + i}" data-padx="8" data-pady="3"></span></span>`;
+    });
+  }
+
+  /* =========================================================
+     2. SMART MULTI-EXTENSION IMAGE LOADER & STORAGE
+     ========================================================= */
+  function compressAndSaveImage(file, storageKey, onReady) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1200, scale = img.width > maxW ? maxW / img.width : 1;
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        const dataUrl = cv.toDataURL("image/jpeg", 0.85);
+        try { localStorage.setItem(storageKey, dataUrl); } catch (_) {}
+        onReady(dataUrl);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadWithExtensions(imgEl, baseName, storageKey, onAllFail) {
+    const stored = localStorage.getItem(storageKey);
+    if (stored) {
+      imgEl.src = stored;
+      imgEl.style.display = "block";
+      return;
+    }
+    const candidates = [
+      `images/${baseName}.png`, `images/${baseName}.jpg`, `images/${baseName}.jpeg`, `images/${baseName}.webp`,
+      `${baseName}.png`, `${baseName}.jpg`, `${baseName}.jpeg`, `${baseName}.webp`
+    ];
+    let idx = 0;
+    imgEl.addEventListener("error", () => {
+      if (localStorage.getItem(storageKey)) return;
+      idx++;
+      if (idx < candidates.length) {
+        imgEl.src = candidates[idx];
+      } else {
+        imgEl.style.display = "none";
+        onAllFail();
+      }
+    });
+    imgEl.src = candidates[0];
+  }
+
+  const STORAGE_PHOTO_KEY = "kbj_portfolio_profile_photo_v1";
+  const profileImg = document.getElementById("profile-photo-img");
+  const fallbackBox = document.getElementById("portrait-fallback");
+  const fileInput = document.getElementById("photo-file-input");
+
+  // Profile image checks root first then images/
+  (function initProfilePhoto() {
+    const stored = localStorage.getItem(STORAGE_PHOTO_KEY);
+    if (stored) { profileImg.src = stored; return; }
+    const candidates = ["profile.jpg", "profile.png", "profile.jpeg", "images/profile.jpg", "images/profile.png"];
+    let idx = 0;
+    profileImg.addEventListener("error", () => {
+      if (localStorage.getItem(STORAGE_PHOTO_KEY)) return;
+      idx++;
+      if (idx < candidates.length) profileImg.src = candidates[idx];
+      else { profileImg.style.display = "none"; fallbackBox.style.display = "grid"; }
+    });
+    profileImg.src = candidates[0];
+  })();
+
+  fileInput.addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    compressAndSaveImage(f, STORAGE_PHOTO_KEY, (url) => {
+      profileImg.src = url;
+      profileImg.style.display = "block";
+      fallbackBox.style.display = "none";
+    });
+  });
+
+  /* =========================================================
+     3. APPLE-STYLE FOLDER SVG & DATA
+     ========================================================= */
+  const FOLDER_ICONS = {
+    sbyeol: `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="6 4 19 12 6 20 6 4" fill="currentColor" fill-opacity="0.28" />
+        <path d="M18 3v4M16 5h4" />
+      </svg>`,
+    kat44: `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 4l7 16 2.5-6.5L20 11 4 4z" fill="currentColor" fill-opacity="0.28" />
+        <path d="M15 15l4 4" />
+      </svg>`,
+    kat46: `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 17l6-6 4 4 8-8" />
+        <path d="M16 7h5v5" />
+        <path d="M4 21h16" />
+      </svg>`,
+    epl: `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4" />
+        <path d="M6 4h12v7a6 6 0 0 1-12 0V4z" fill="currentColor" fill-opacity="0.28" />
+        <path d="M12 17v4M8 21h8" />
+      </svg>`,
+    growth: `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 18h16" />
+        <path d="M5 14l4-4 4 2 6-7" />
+        <path d="M12 5.5c.8-1 2.5-.8 2.8.5.3 1.2-1.1 2.2-2.8 3.5-1.7-1.3-3.1-2.3-2.8-3.5.3-1.3 2-1.5 2.8-.5z" fill="currentColor" />
+      </svg>`
+  };
+
+  function appleFolderSVG(p, uid) {
+    const gradId = `fld-${p.id}-${uid}`;
+    return `
+      <svg class="folder-shell" viewBox="0 0 120 98" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.folderLight}" />
+            <stop offset="100%" stop-color="${p.folderDark}" />
+          </linearGradient>
+        </defs>
+        <path d="M4 16 C4 9.5 9.5 5 16 5 L35 5 C40 5 43.5 8 46.5 11.5 C48.5 14 51 15 54 15 L104 15 C111 15 116 20 116 27 L116 84 C116 90 111 94 104 94 L16 94 C9.5 94 4 90 4 84 Z" fill="${p.folderBack}" />
+        <rect x="10" y="20" width="100" height="16" rx="4" fill="#faf7f0" />
+        <rect x="4" y="25" width="112" height="69" rx="11" fill="url(#${gradId})" />
+        <path d="M15 26 L105 26" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linecap="round" />
+      </svg>`;
+  }
+
+  function appleFolderHTML(p, uid = "deal", isMini = false) {
+    return `
+      <div class="${isMini ? "case-folder-mini" : "apple-folder-wrap"}" role="img" aria-label="${p.name} 폴더">
+        ${appleFolderSVG(p, uid)}
+        <div class="apple-folder-icon">
+          ${FOLDER_ICONS[p.iconKey] || FOLDER_ICONS.sbyeol}
+        </div>
+      </div>`;
+  }
+
+  const PERSONA_CONFIG = {
+    all: {
+      note: "핵심 마케팅 프로젝트 5선의 조회수·매출·리텐션 성과를 순서대로 정리했습니다.",
+      bioBullets: [
+        "<b>숏폼 조회수 성장:</b> 시청 유지율 진단으로 유튜브 숏폼 채널 ‘스별’ [총 194만 회+]·*노출 258.8배* 달성",
+        "<b>리브랜딩 &amp; CTR:</b> ‘이십춘기’ 리브랜딩으로 유튜브 *43,364회(271%)*·총 *58,350회* 기록",
+        "<b>전환 &amp; 매출 실행:</b> 실사용 릴스·비교 부스·공구로 [5주 1,536,500원] (KPI 143%) 달성",
+        "<b>참여 설계 &amp; 리텐션:</b> *EPL 골든벨* 3단계 몰입 및 [성장 리포트] 캡스톤 특별상 수상"
+      ],
+      order: ["sbyeol", "kat44", "kat46", "epl-goldenbell", "growth-report"]
+    },
+    performance: {
+      note: "퍼포먼스·데이터 포지션 기준으로 CTR 개선(+79.3%)과 194만+ 조회수 성장 사례를 최상단에 배치했습니다.",
+      bioBullets: [
+        "<b>유입 병목 개선:</b> CTR 0~1% 구간 포착 후 썸네일 교체로 [24h +79.3%] (9,325회) 반등",
+        "<b>조회수 스케일업:</b> 이탈 직전 후킹 재배치로 유튜브 숏폼 채널 ‘스별’ 평균 *31,300회(14배+)*·총 *194만 회+*",
+        "<b>정량 설문 검증:</b> 20대 설문(n=30)과 부모 검증(n=47) 기반의 *데이터 의사결정*",
+        "<b>리텐션 설계:</b> 전환 비용 기반 [성장 리포트]로 연간권 구매 동기 *72.3%* 확보"
+      ],
+      order: ["kat44", "sbyeol", "growth-report", "kat46", "epl-goldenbell"]
+    },
+    brand: {
+      note: "콘텐츠·브랜딩 포지션 기준으로 ‘이십춘기’ 리브랜딩(총 58,350회)과 숏폼 팬덤 구축 사례를 먼저 보여드립니다.",
+      bioBullets: [
+        "<b>채널 리브랜딩:</b> 설문(97% 공감) 기반 [‘이십춘기’] 재정의로 *유튜브 KPI 271%* 달성",
+        "<b>검색 SEO 히트작:</b> 타깃 검색 키워드 배치로 단일 영상 *약 26만 회* 조회수 기록",
+        "<b>숏폼 팬덤 구축:</b> 유튜브 숏폼 채널 ‘스별’ 스토리텔링 최적화로 *194만 회+*·구독자 +534명 확보",
+        "<b>현장 몰입 브랜딩:</b> ‘EPL 골든벨’ *3단계 몰입* 설계로 중도 이탈 제로 구현"
+      ],
+      order: ["kat44", "sbyeol", "epl-goldenbell", "growth-report", "kat46"]
+    },
+    growth: {
+      note: "그로스·이벤트·MD 포지션 기준으로 성장 리포트 리텐션, 매출 143%, 3단계 이벤트 설계를 앞에 배치했습니다.",
+      bioBullets: [
+        "<b>리텐션 루프:</b> 단일 QR 연동 키 성장 리포트로 [구매 동기 72.3%]·캡스톤 특별상",
+        "<b>풀퍼널 영업MD:</b> 릴스·체험 부스·페르소나 공구로 *5주 매출 143%* (1,536,500원)",
+        "<b>이탈 제로 이벤트:</b> 오답 탈락제 폐지 및 *누적 점수제·럭키드로우*로 끝까지 몰입 유도",
+        "<b>프로세스 고도화:</b> 판매 종료 후 CS 병목을 복기해 *사전 CS 매뉴얼* 도출"
+      ],
+      order: ["growth-report", "kat46", "epl-goldenbell", "sbyeol", "kat44"]
+    }
+  };
+
+  const TRAITS = [
+    { text: "집요한 관찰자", at: [86, 36], a: [112, 58], b: [144, 92], bend: 0.2 },
+    { text: "숫자로 소통", at: [414, 36], a: [388, 58], b: [356, 92], bend: -0.2 },
+    { text: "빠른 실행력", at: [58, 206], a: [76, 234], b: [132, 258], bend: -0.24 },
+    { text: "현장 밀착형", at: [442, 206], a: [424, 234], b: [368, 258], bend: 0.24 },
+    { text: "책임감", at: [92, 464], a: [118, 442], b: [148, 410], bend: 0.22 },
+    { text: "유연한 피벗", at: [408, 464], a: [382, 442], b: [352, 410], bend: -0.22 }
+  ];
+
+  const RADAR_DATA = [
+    { label: "문제 해결", value: 0.88 },
+    { label: "실행력", value: 0.84 },
+    { label: "성과 창출", value: 0.80 },
+    { label: "데이터 분석", value: 0.80 },
+    { label: "기획력", value: 0.82 }
+  ];
+
+  const TOOLS = [
+    { name: "YT Studio", mark: "YT Studio", bg: "#c4302b", fg: "#ffffff", note: "YT Studio — 시간당 노출 3,532회 대비 CTR 0~1% 병목 포착, 24h 만에 조회수 9,325회(+79.3%) 반등" },
+    { name: "Data", mark: "Data", bg: "#1f6f4a", fg: "#ffffff", note: "Data — 시청 유지율·조회율·연간권 판매 추이(-22%) 등 핵심 정량 데이터 교차 분석" },
+    { name: "Reels", mark: "Reels", bg: "#d62976", fg: "#ffffff", note: "유튜브 숏폼 채널 ‘스별’ 데이터 분석 → 조회수 증가 — 이탈 구간 진단 및 활성 시간대 업로드로 평균 조회수 2,220회→31,300회(14배+), 총 194만 회+ 성장" },
+    { name: "Survey", mark: "Survey", bg: "#3b5bdb", fg: "#ffffff", note: "숏폼마케팅 ‘이십세기’ 채널 리브랜딩 — 20대 30명 자체 설문(97% 소외감 공감)으로 ‘이십춘기’ 재정립, 유튜브 조회수 43,364회(KPI 271%) 달성" },
+    { name: "MD", mark: "MD", bg: "#e0613a", fg: "#ffffff", note: "MD — B2C 4대 페르소나 공동구매 및 미용실·카페 B2B 현장 시연으로 5주 매출 1,536,500원(143%) 달성" }
+  ];
+
+  const BOOKS = [
+    { title: "FUNNEL ANALYSIS", color: "#1f2a2b" },
+    { title: "CTR & RETENTION", color: "#e0613a" },
+    { title: "ENGAGEMENT LOOP", color: "#3b5bdb" },
+    { title: "PERSONA SALES", color: "#efe8dc" },
+    { title: "STAR ARCHIVE", color: "#8a5a2b" }
+  ];
+
+  const FAILURES = [
+    {
+      id: "f1", tabLabel: "후원사 촬영 기준", tabTitle: "후원사 촬영 컨셉 혼선",
+      bullets: [
+        "<b>원인:</b> 촬영 기준을 구두로만 공유해 연출 방향 혼선",
+        "<b>해결:</b> 3개사 제품별 소구점 가이드 문서화 및 재촬영 리드",
+        "<b>결과:</b> 마사지기 후원사 ‘공식 홍보 콘텐츠 채택’ 회신 수령"
+      ]
+    },
+    {
+      id: "f2", tabLabel: "CTR 정체 돌파", tabTitle: "업로드 후 조회수 5,200회 정체",
+      bullets: [
+        "<b>원인:</b> 노출(3,532회/h) 대비 텍스트 의존 썸네일로 CTR 0~1% 정체",
+        "<b>해결:</b> 패러디 메인 컷 + 감정 비주얼 썸네일로 즉시 교체",
+        "<b>결과:</b> 24시간 만에 9,325회(+79.3%) 반등, 타깃 비중 75.2% 달성"
+      ]
+    },
+    {
+      id: "f3", tabLabel: "CS 매뉴얼 구축", tabTitle: "판매 종료 후 환불 기준 혼선",
+      bullets: [
+        "<b>원인:</b> 매출 143% 달성 과정에서 환불·교환 기준 사전 합의 부족",
+        "<b>해결:</b> ‘사전 CS 매뉴얼’ 및 ‘TF 세분화 인수인계안’ 도출",
+        "<b>결과:</b> 지속 가능한 판매·CS 운영 기준 확립"
+      ]
+    },
+    {
+      id: "f4", tabLabel: "이벤트 룰 피벗", tabTitle: "기존 골든벨 후반부 몰입 저하",
+      bullets: [
+        "<b>원인:</b> 이전 대회 오답 즉시 탈락제로 중반 이후 대거 이탈 발생",
+        "<b>해결:</b> 탈락제 폐지 후 ‘선착순 누적 점수제 + 전원 럭키드로우’ 피벗",
+        "<b>결과:</b> 전 구간 몰입 구현 및 후속 농구대회 기획 원칙으로 확장"
+      ]
+    }
+  ];
+
+  const PROJECTS = [
+    {
+      id: "sbyeol", iconKey: "sbyeol", badge: "동아리 · 채널 기획·운영", period: "2025.10 – 현재",
+      name: "유튜브 숏폼 채널 ‘스별’", shortName: "유튜브 숏폼 채널 ‘스별’",
+      folderSub: "총 194만+ 조회", tag: "노출 258.8배",
+      folderLight: "#ec754f", folderDark: "#d4562f", folderBack: "#a73e1d",
+      summaryBullets: [
+        "<b>상황:</b> 초반 14개 영상 평균 2,220회(총 31,118회)·조회율 68.28% 정체",
+        "<b>실행:</b> 이탈 직전 [후킹 재배치] 및 *활성 시간대·월드컵 SEO* 최적화",
+        "<b>성과:</b> 성장기 *총 194만 회+(62.4배)*, 평균 *31,300회(14배+)*, 노출 258.8배"
+      ],
+      challenge: "단순 물량 공세를 멈추고 데이터 분석 기반의 조회수 스케일업 체계 구축",
+      abTest: {
+        question: "초반 평균 2,220회를 깨고 194만 회+·평균 31,300회를 만든 핵심 전략은?",
+        optA: { title: "A안 · 업로드 빈도 확대", desc: "기존 편집을 유지한 채 주 4~5회 업로드 횟수만 늘린다.", metric: "평균 2,220회" },
+        optB: { title: "B안 · 이탈 진단 + 시간대/SEO", desc: "이탈 직전 반전을 배치하고 활성 시간대·시즌 검색을 공략한다.", metric: "평균 31,300회 · 194만+" },
+        winner: "B",
+        insight: "지속시간 +32.3%(31→41초), 평균 조회율 87.38%(+19.10%p) 상승과 함께 총 조회수가 31,118회에서 194만 회+(62.4배)로 도약했습니다."
+      },
+      photos: [
+        { id: "sbyeol_sub", base: "sbyeol-sub", caption: "유튜브 숏폼 채널 ‘스별’ 구독자 562명" },
+        { id: "sbyeol_views", base: "sbyeol-views", caption: "유튜브 숏폼 채널 ‘스별’ 조회수 197.3만 추이" }
+      ],
+      teardown: {
+        pins: [
+          { tag: "이탈 구간 진단", action: "이탈 급증 초 단위 직전에 반전·후킹 배치", metric: "조회율 87.38%" },
+          { tag: "업로드 최적화", action: "타깃 활성 요일·시간대 집중 발행", metric: "노출 258.8배" },
+          { tag: "시즌 SEO 결합", action: "월드컵 검색 수요 선점 및 패키징 적용", metric: "총 194만 회+" }
+        ],
+        before: { title: "초반 (14개)", metric: "총 31,118회 · 평균 2,220회", points: ["노출 7,390회 / 조회율 68.28%", "평균 시청 지속 시간 31초", "구독자 순증 +28명"] },
+        after: { title: "성장기 (62개)", metric: "총 194만+ · 평균 31,300회", points: ["노출 1,912,572회 (258.8배)", "지속 41초(+32.3%) / 조회율 87.38%", "구독자 +534명 (총 562명)"] }
+      },
+      stats: [
+        { value: 194, decimals: 0, suffix: "만+", label: "성장기 총 조회수" },
+        { value: 31300, decimals: 0, suffix: "회", label: "평균 조회수 (14배+)" },
+        { value: 258.8, decimals: 1, suffix: "배", label: "채널 노출 성장" }
+      ],
+      retro: [
+        "영상 수가 4.4배 늘면서도 평균 31,300회(14배+)를 유지한 비결은 매 영상 지표의 즉시 반영 루프였습니다.",
+        "향후 숏폼 유입 시청자의 커뮤니티·롱폼 전환 퍼널을 추가 테스트할 계획입니다."
+      ]
+    },
+    {
+      id: "kat44", iconKey: "kat44", badge: "대외활동 · KAT 44기 숏폼마케팅", period: "2025.06 – 2025.08",
+      name: "이십춘기 리브랜딩 & CTR", shortName: "이십춘기 · CTR",
+      folderSub: "총 58,350회 · +79.3%", tag: "KPI 271%",
+      folderLight: "#6589ad", folderDark: "#4a6d91", folderBack: "#35516e",
+      summaryBullets: [
+        "<b>상황:</b> <이십세기> 평균 1.6천회 정체 및 [‘찐’ 모태솔로] 5,200회 멈춤(CTR 0~1%)",
+        "<b>실행:</b> 설문(97% 공감) 기반 [‘이십춘기’] 리브랜딩 + *감정 비주얼 썸네일* 교체",
+        "<b>성과:</b> 유튜브 *43,364회(271%)*, 총 *58,350회*, 24h 만에 *+79.3%(9,325회)*"
+      ],
+      challenge: "브랜드 정체성 확립 및 ‘노출 → 클릭’ 유입 병목 24시간 내 돌파하기",
+      abTest: {
+        question: "노출 3,532회/h 대비 CTR 0~1% 정체 시 어떤 썸네일로 24h 만에 +79.3% 반등했을까요?",
+        optA: { title: "A안 · 제목 키워드 텍스트형", desc: "패러디 포인트와 설명을 굵은 텍스트로 크게 배치한다.", metric: "5,200회 정체" },
+        optB: { title: "B안 · 패러디 컷 + 감정 비주얼형", desc: "텍스트를 덜고 0.5초 만에 읽히는 패러디 장면과 표정을 강조한다.", metric: "9,325회 (+79.3%)" },
+        winner: "B",
+        insight: "교체 24시간 만에 +4,125회 순증(최종 11,507회)을 달성했고, 대표작 ‘남친 반응 비교’는 현재 약 26만 회 조회수를 기록 중입니다."
+      },
+      photos: [
+        { id: "kat44_exp", base: "kat44-exposure", caption: "유튜브 조회수 11,507 추이" },
+        { id: "kat44_reb", base: "kat44-rebranding", caption: "이십세기 채널 리브랜딩 썸네일" },
+        { id: "kat44_kpi", base: "kat44-kpi", caption: "44기 KPI 달성표 (271%)" }
+      ],
+      teardown: {
+        pins: [
+          { tag: "설문 기반 리브랜딩", action: "20대 설문 97% 공감을 바탕으로 ‘이십춘기’ 재정의", metric: "유튜브 KPI 271%" },
+          { tag: "비주얼 썸네일 피벗", action: "텍스트를 걷어내고 인물 감정·패러디 컷 전면 배치", metric: "24h 조회수 +79.3%" },
+          { tag: "검색 SEO 최적화", action: "후반부에 ‘안정형 연애’ 등 검색 키워드 배치", metric: "검색 유입 38.4%" }
+        ],
+        before: { title: "교체 전", metric: "평균 1.6천 · 5,200회 정체", points: ["정체성 부재, 43기 평균 70.8초", "시간당 노출 3,532회 대비 CTR 0~1%", "신규 구독자 유입 한계"] },
+        after: { title: "교체 후", metric: "총 58,350회 · +79.3%", points: ["유튜브 43,364회(271%) + 릴스 14,986회", "24h 9,325회(최종 11,507회)", "대표작 ‘남친 반응 비교’ 약 26만 회"] }
+      },
+      stats: [
+        { value: 43364, decimals: 0, suffix: "회", label: "유튜브 조회수 (KPI 271%)" },
+        { value: 58350, decimals: 0, suffix: "회", label: "멀티플랫폼 총 조회수" },
+        { value: 79.3, decimals: 1, suffix: "%", label: "썸네일 교체 24h 상승" }
+      ],
+      retro: [
+        "검색어 유입(38.4%) 설계와 라이브 지표 기반의 신속한 썸네일 교체가 조회수 반등을 결정지었습니다.",
+        "자체 설문(n=30)으로 공감대를 사전 검증한 덕분에 대표작이 현재 약 26만 회까지 확산될 수 있었습니다."
+      ]
+    },
+    {
+      id: "kat46", iconKey: "kat46", badge: "대외활동 · KAT 46기 영업MD", period: "2025.12 – 2026.02",
+      name: "O2O 매출 전략 143%", shortName: "O2O 영업MD",
+      folderSub: "5주 1,536,500원", tag: "매출 143%",
+      folderLight: "#49968e", folderDark: "#31766f", folderBack: "#22544f",
+      summaryBullets: [
+        "<b>상황:</b> 1만 회 재사용 돌돌이 제품이 낯설어 단순 스펙 홍보만으로 전환 한계",
+        "<b>실행:</b> [실사용 릴스] + *비교 체험 부스·4대 페르소나 공구·B2B 업장 시연* 결합",
+        "<b>성과:</b> 3주차 매출 *+145.5% 급증*, 5주 최종 *1,536,500원(KPI 143%)* 달성"
+      ],
+      challenge: "점착력 의심을 눈으로 해소하고 온·오프라인 직접 결제 전환 이끌기",
+      abTest: {
+        question: "3주차 누적 매출을 전주 대비 +145.5%(1,157,600원)로 폭증시킨 전략은?",
+        optA: { title: "A안 · 기능 스펙 온라인 홍보", desc: "‘1만 회 재사용’ 스펙 카드뉴스와 링크를 반복 노출한다.", metric: "초기 신뢰 부족" },
+        optB: { title: "B안 · 실사용 릴스 + 부스 + 페르소나 공구", desc: "자취생 릴스 검증, 현장 비교 시연, 4개 타깃 맞춤 옵션을 결합한다.", metric: "3주차 +145.5% · 1,536,500원" },
+        winner: "B",
+        insight: "비교 시연과 타깃별 옵션 매칭(핸드·휴대·롱핸드)이 결제를 유도해 내부 체험 부스 영업 목표 대비 268%(848,100원)를 달성했습니다."
+      },
+      photos: [
+        { id: "kat46_reels", base: "kat46-reels", caption: "실사용 후기 바이럴 릴스" },
+        { id: "kat46_prod", base: "kat46-product", caption: "1만 회 재사용 돌돌이 제품" },
+        { id: "kat46_kpi", base: "kat46-kpi", caption: "5주 누적 매출 1,536,500원 차트" }
+      ],
+      teardown: {
+        pins: [
+          { tag: "실사용 릴스 바이럴", action: "광고 느낌 배제한 자취생 먼지 제거 후기 영상 제작", metric: "신뢰·레퍼런스 확보" },
+          { tag: "체험 부스 & 리마인드", action: "기존 테이프와 점착력 비교 시연 + 마감 할인 안내", metric: "내부 영업 268%" },
+          { tag: "B2C 공구 · B2B 시연", action: "4대 페르소나 공구 + 미용실·카페 14년치 경제성 제안", metric: "매출 1,536,500원" }
+        ],
+        before: { title: "1–2주차", metric: "471,500원", points: ["1주차 229,200원 → 2주차 471,500원", "작동 원리·점착력 소비자 의심", "단순 스펙 홍보 시 전환 저조"] },
+        after: { title: "3–5주차", metric: "1,536,500원 (143%)", points: ["3주차 1,157,600원 (+145.5% 급증)", "체험 부스 목표 268% (848,100원)", "사전 CS 매뉴얼 및 TF 인수인계안"] }
+      },
+      stats: [
+        { value: 1536500, decimals: 0, suffix: "원", label: "5주 최종 누적 매출" },
+        { value: 145.5, decimals: 1, suffix: "%", label: "3주차 전주 대비 급증" },
+        { value: 268, decimals: 0, suffix: "%", label: "체험 부스 목표 달성" }
+      ],
+      retro: [
+        "실사용 릴스로 온라인 신뢰를 만들고, 현장 비교 시연과 페르소나별 옵션 매칭으로 결제 전환을 완성했습니다.",
+        "종료 후 환불·교환 기준 협의 부족을 복기하여 ‘사전 CS 매뉴얼’과 ‘영업·구매·CS TF 인수인계안’을 정립했습니다."
+      ]
+    },
+    {
+      id: "epl-goldenbell", iconKey: "epl", badge: "동아리 · TRIZE’S 부회장", period: "2025.03 – 2026.03",
+      name: "EPL 골든벨 3단계 몰입 설계", shortName: "EPL 골든벨",
+      folderSub: "탈락 없는 3단계", tag: "탈락 없음",
+      folderLight: "#d89f54", folderDark: "#bd8133", folderBack: "#93601f",
+      summaryBullets: [
+        "<b>상황:</b> 이전 KBO 골든벨의 오답 즉시 탈락제·일방향 진행으로 후반부 몰입 급락",
+        "<b>실행:</b> [탈락 없는 3단계](MC를 이겨라 → 웹 선착순 누적제 → 럭키드로우) 설계",
+        "<b>성과:</b> 중도 이탈 없는 현장 열기 구현, *후속 농구대회 기획 원칙*으로 확장"
+      ],
+      challenge: "누구도 중도에 소외되지 않고 마지막 문제까지 긴장감을 유지하는 경험 설계",
+      abTest: {
+        question: "후반부 참여자 이탈을 막기 위해 어떤 진행 룰로 전면 재설계했을까요?",
+        optA: { title: "A안 · 오답 즉시 탈락제 유지", desc: "룰 설명으로 시작하고 오답 시 즉시 탈락시켜 결승 진출자를 가린다.", metric: "후반부 다수 이탈" },
+        optB: { title: "B안 · 선착순 누적제 + 럭키드로우", desc: "참여형 오프닝, 웹 차등 점수 누적제, 전원 추첨 보상을 3단계로 배치한다.", metric: "이탈 제로 · 원칙 확장" },
+        winner: "B",
+        insight: "오답 탈락제를 폐지해 마지막 문제까지 순위 역전 기회를 열고, 하위권 참가자도 럭키드로우로 끝까지 머물게 했습니다."
+      },
+      photos: [
+        { id: "epl_main", base: "epl-main", caption: "EPL 골든벨 본선 현장" },
+        { id: "epl_mc", base: "epl-mc", caption: "사전 게임 (MC를 이겨라)" },
+        { id: "epl_lucky", base: "epl-lucky", caption: "피날레 (행운의 럭키드로우)" }
+      ],
+      teardown: {
+        pins: [
+          { tag: "초반 · MC를 이겨라", action: "룰 설명 대신 진행자·관객 맞대결 미니게임 배치", metric: "자발적 오프닝" },
+          { tag: "중반 · 선착순 누적제", action: "오답 탈락 폐지 및 웹 기반 제출 속도별 차등 점수", metric: "중도 탈락 0명" },
+          { tag: "후반 · 럭키드로우", action: "성적 무관 전원 추첨 보상으로 끝까지 열기 유지", metric: "후속 원칙 확장" }
+        ],
+        before: { title: "기존 KBO 골든벨", metric: "중도 대거 이탈", points: ["오답 즉시 탈락으로 수동 관람객 발생", "진행자 중심의 일방향 진행", "후반부 현장 분위기 침체"] },
+        after: { title: "EPL 골든벨 3단계", metric: "전 구간 몰입 · 확장", points: ["웹 기반 선착순 누적 점수제 채택", "쌍방향 미니게임 & 피날레 럭키드로우", "후속 농구대회 원칙으로 안착"] }
+      },
+      stats: [
+        { value: 3, decimals: 0, suffix: "단계", label: "이탈 방지 몰입 설계" },
+        { value: 0, decimals: 0, suffix: "명", label: "오답 중도 탈락자" },
+        { value: 100, decimals: 0, suffix: "%", label: "후속 이벤트 원칙 확장" }
+      ],
+      retro: [
+        "현장 관찰과 참가자 피드백을 구조화해 다음 기획의 의사결정 근거로 연결하는 루프를 정립했습니다.",
+        "오답 탈락제 폐지와 성적 무관 럭키드로우 결합으로 후속 아마추어 농구대회까지 이어지는 운영 원칙을 세웠습니다."
+      ]
+    },
+    {
+      id: "growth-report", iconKey: "growth", badge: "팀프로젝트 · 캡스톤 특별상", period: "2026.03 – 2026.06",
+      name: "우리 아이 성장 리포트", shortName: "성장 리포트",
+      folderSub: "구매 동기 72.3%", tag: "캡스톤 특별상",
+      folderLight: "#a78467", folderDark: "#876449", folderBack: "#644731",
+      summaryBullets: [
+        "<b>상황:</b> 연간권 판매 1년 만에 [-22% 급감(37,077→28,934건)], 방문의 일회성 휘발",
+        "<b>실행:</b> QR 스캔 1회에 *키 성장 곡선·신규 탑승 기구·AI 성장 영상* 자동 축적 통합",
+        "<b>성과:</b> 부모 테스트(n=47) *구매 동기 72.3%*·만족도 4.3/5.0, 캡스톤 특별상 수상"
+      ],
+      challenge: "반복 할인 대신 ‘해지 시 기록 단절’이라는 전환 비용으로 자발적 리텐션 만들기",
+      abTest: {
+        question: "부모 47명 중 72.3%의 연간권 구매 동기를 자극한 핵심 리텐션 설계는?",
+        optA: { title: "A안 · 연간권 할인 & 당일 사진", desc: "입장권 할인 쿠폰을 제공하고 당일 탑승 사진만 유료 판매한다.", metric: "반복 CAC 발생" },
+        optB: { title: "B안 · 단일 QR 연동 ‘성장 아카이브’", desc: "QR 스캔 한 번으로 키 성장 곡선과 AI 영상이 누적되어 해지 시 기록이 단절된다.", metric: "구매 동기 72.3%" },
+        winner: "B",
+        insight: "만 3–10세 부모의 성장 기록 니즈(시장 28.6%)를 공략해 전환 비용을 설계했고, 설문 내 보안 우려(44.7%)도 HTTPS 암호화로 즉시 보완했습니다."
+      },
+      photos: [
+        { id: "growth_app", base: "growth-app", caption: "프로토타입 · 키 성장·방문 기록" },
+        { id: "growth_award", base: "growth-award", caption: "GBT학부 캡스톤 디자인 특별상" }
+      ],
+      teardown: {
+        pins: [
+          { tag: "단일 QR 자동 저장", action: "어트랙션 출구 QR 스캔 1회에 탑승·성장 기록 통합", metric: "수동 이탈 방지" },
+          { tag: "다음 방문 기대감", action: "키 성장 곡선과 ‘다음 방문 신규 탑승 기구’ 안내", metric: "구매 동기 72.3%" },
+          { tag: "보안 보완 & B2B 확장", action: "HTTPS·최소 수집 설계 + 5대 외부 시장 확장 모델", metric: "캡스톤 특별상" }
+        ],
+        before: { title: "기존 연간권", metric: "판매량 -22% 급감", points: ["37,077건 → 28,934건 하락", "방문이 당일 이벤트로 휘발", "할인 프로모션 의존으로 비용 반복"] },
+        after: { title: "성장 리포트", metric: "구매 동기 72.3% · 특별상", points: ["잠재 고객(n=47) 구매 동기 72.3%", "리포트 품질 만족도 4.3 / 5.0점", "5대 B2B/B2G 확장 · 캡스톤 특별상"] }
+      },
+      stats: [
+        { value: 72.3, decimals: 1, suffix: "%", label: "연간권 구매 동기 (34/47명)" },
+        { value: 4.3, decimals: 1, suffix: "/5.0", label: "리포트 만족도 (n=47)" },
+        { value: 5, decimals: 0, suffix: "대 시장", label: "B2B/B2G 데이터 확장성" }
+      ],
+      retro: [
+        "‘기록의 누적 = 해지 방어(전환 비용)’라는 리텐션 원리를 오프라인 연간권 모델로 풀어냈습니다.",
+        "설문에서 도출된 44.7%의 개인정보 우려를 즉각 구조 설계에 반영해 신뢰도를 높였습니다."
+      ]
+    }
+  ];
+
+  /* =========================================================
+     4. PENTAGON RADAR & LIGHTBOX
+     ========================================================= */
+  function renderPentagonRadar(hostId, data) {
+    const host = document.getElementById(hostId);
+    if (!host) return;
+    const cx = 180, cy = 158, R = 92, n = data.length;
+    const pt = (idx, radius) => {
+      const a = -Math.PI / 2 + (2 * Math.PI * idx) / n;
+      return [cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, a];
+    };
+
+    let gridPolys = "";
+    [0.25, 0.5, 0.75, 1].forEach((lvl) => {
+      const pts = data.map((_, i) => pt(i, R * lvl).slice(0, 2).map(r1).join(",")).join(" ");
+      gridPolys += `<polygon points="${pts}" fill="none" stroke="var(--rule)" stroke-width="1" />`;
+    });
+
+    let spokes = "";
+    data.forEach((_, i) => {
+      const [x, y] = pt(i, R);
+      spokes += `<line x1="${cx}" y1="${cy}" x2="${r1(x)}" y2="${r1(y)}" stroke="var(--rule)" stroke-width="1" />`;
+    });
+
+    const dataPts = data.map((d, i) => pt(i, R * d.value));
+    const polyStr = dataPts.map((p) => p.slice(0, 2).map(r1).join(",")).join(" ");
+
+    let dots = "";
+    dataPts.forEach(([x, y]) => {
+      dots += `<circle cx="${r1(x)}" cy="${r1(y)}" r="4.5" fill="var(--mgn-pen)" stroke="var(--mgn-paper)" stroke-width="1.5" />`;
+    });
+
+    let labels = "";
+    data.forEach((d, i) => {
+      const [lx, ly, ang] = pt(i, R + 22);
+      const cos = Math.cos(ang), sin = Math.sin(ang);
+      const anchor = Math.abs(cos) < 0.18 ? "middle" : cos > 0 ? "start" : "end";
+      const baseY = sin < -0.5 ? ly - 6 : sin > 0.5 ? ly + 12 : ly + 4;
+      labels += `<text x="${r1(lx)}" y="${r1(baseY)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="var(--fg)">${d.label}</text>`;
+    });
+
+    host.innerHTML = `
+      <svg viewBox="0 0 360 310" role="img" aria-label="5대 마케팅 역량 균형 오각형 레이더 그래프" style="width:100%;height:auto;overflow:visible;">
+        ${gridPolys}
+        ${spokes}
+        <polygon points="${polyStr}" fill="rgba(224, 97, 58, 0.16)" stroke="var(--mgn-pen)" stroke-width="2.2" stroke-linejoin="round" />
+        ${dots}
+        ${labels}
+      </svg>`;
+  }
+
+  const lightbox = document.getElementById("lightbox-modal");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCap = document.getElementById("lightbox-cap");
+  function openLightbox(src, cap) {
+    lightboxImg.src = src; lightboxImg.alt = cap; lightboxCap.textContent = cap;
+    lightbox.setAttribute("data-open", "true");
+  }
+  function closeLightbox() { lightbox.setAttribute("data-open", "false"); }
+  document.getElementById("lightbox-close-btn").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  /* =========================================================
+     5. INITIALIZE STATIC ELEMENTS
+     ========================================================= */
+  const titleEl = document.getElementById("cover-title");
+  const titleWord = "Portfolio";
+  const orbitAt = titleWord.toLowerCase().lastIndexOf("o");
+  const sparkleD = sparklePath(0, 0, 12);
+  const heartD = heartPath(0, 0, 12);
+  let titleHTML = "";
+  Array.from(titleWord).forEach((ch, idx) => {
+    titleHTML += `<span class="mgn-l" aria-hidden="true"><span class="mgn-lc"><span class="mgn-li">${ch}</span></span>`;
+    if (idx === orbitAt) {
+      const st = orbitPoint(0.15, 92, 30, (-18 * Math.PI) / 180);
+      titleHTML += `
+        <span class="mgn-orbit">
+          <svg class="mgn-orbit-back mgn-ink" viewBox="-100 -100 200 200" style="width:1.32em;height:1.32em;left:-0.66em;top:-0.66em;">
+            <g transform="rotate(-18)"><path class="mgn-draw" pathLength="1" d="M-92 0A92 30 0 0 1 92 0" /></g>
+          </svg>
+          <svg class="mgn-ink" viewBox="-100 -100 200 200" style="width:1.32em;height:1.32em;left:-0.66em;top:-0.66em;z-index:2;">
+            <g transform="rotate(-18)"><path class="mgn-draw" pathLength="1" d="M92 0A92 30 0 0 1 -92 0" /></g>
+            <g class="mgn-star-g" transform="translate(${st.x.toFixed(2)} ${st.y.toFixed(2)})">
+              <g class="mgn-star-s"><path id="orbit-star-path" d="${sparkleD}" style="fill:var(--mgn-pen);stroke:none;" /></g>
+            </g>
+          </svg>
+        </span>`;
+    }
+    titleHTML += `</span>`;
+  });
+  titleEl.innerHTML = titleHTML;
+
+  const starPathEl = document.getElementById("orbit-star-path");
+  const morphStar = (toHeart) => {
+    if (!starPathEl || !window.gsap) return;
+    if (window.MorphSVGPlugin) gsap.to(starPathEl, { morphSVG: toHeart ? heartD : sparkleD, duration: reducedMotion() ? 0 : 0.5, ease: "back.out(2)", overwrite: "auto" });
+    else starPathEl.setAttribute("d", toHeart ? heartD : sparkleD);
+  };
+  titleEl.addEventListener("pointerenter", () => morphStar(true));
+  titleEl.addEventListener("pointerleave", () => morphStar(false));
+
+  const traitsLayer = document.getElementById("traits-layer");
+  let traitSvg = `<svg viewBox="0 0 500 500" class="mgn-ink" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;">`;
+  let traitLabels = "";
+  TRAITS.forEach((tr) => {
+    const ap = arrowPaths(tr.a, tr.b, tr.bend, 8);
+    traitSvg += `<g><path class="mgn-draw" pathLength="1" d="${ap.shaft}"/><path class="mgn-draw" pathLength="1" d="${ap.head}"/></g>`;
+    traitLabels += `<span class="mgn-trait mgn-hand" style="left:${tr.at[0] / 5}%;top:${tr.at[1] / 5}%;"><span class="mgn-write">${tr.text}</span></span>`;
+  });
+  traitSvg += `</svg>`;
+  traitsLayer.innerHTML = traitSvg + traitLabels;
+
+  renderPentagonRadar("pentagon-radar-host", RADAR_DATA);
+
+  (function renderBookStack() {
+    const R = rand(5), bh = 30, base = BOOKS.length * bh + 64;
+    let svg = `<svg viewBox="0 0 260 ${base + 6}" aria-hidden="true"><g class="mgn-ink"><path class="mgn-draw" pathLength="1" d="${handLine(6, 254, base + 2, 3)}"/></g>`;
+    BOOKS.forEach((b, i) => {
+      const w = 172 + R() * 52, x = (260 - w) / 2 + (R() - 0.5) * 18, y = base - (i + 1) * bh, rot = (R() - 0.5) * 4;
+      const lightBg = b.color === "#efe8dc";
+      svg += `
+        <g transform="rotate(${rot.toFixed(2)} ${(x + w / 2).toFixed(1)} ${(y + bh / 2).toFixed(1)})">
+          <rect x="${x}" y="${y}" width="${w}" height="${bh - 3}" rx="3" fill="${b.color}" stroke="rgba(0,0,0,0.28)" stroke-width="0.7"/>
+          <rect x="${x + 9}" y="${y}" width="4" height="${bh - 3}" fill="${lightBg ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.2)"}"/>
+          <rect x="${x + w - 13}" y="${y}" width="4" height="${bh - 3}" fill="${lightBg ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.2)"}"/>
+          <text x="${x + w / 2}" y="${y + bh / 2 + 2.5}" text-anchor="middle" font-size="8.5" fill="${lightBg ? "#24211e" : "#f4f2ec"}" style="font-weight:700;letter-spacing:0.05em;">${b.title}</text>
+        </g>`;
+    });
+    svg += `<g class="mgn-ink" transform="translate(104 ${base - BOOKS.length * bh - 52})">
+      <path class="mgn-draw" pathLength="1" d="M10 22h30v10c0 8-6 13-15 13S10 40 10 32z"/>
+      <path class="mgn-draw" pathLength="1" d="M40 25c6 0 7 3 7 5s-2 6-7 6"/>
+      <path class="mgn-draw" pathLength="1" d="M19 16c-3-3 3-6 0-10M29 16c-3-3 3-6 0-10"/>
+    </g></svg>`;
+    document.getElementById("book-stack-host").innerHTML = svg;
+  })();
+
+  const toolListHost = document.getElementById("tool-list");
+  const toolNoteEl = document.getElementById("tool-note-text");
+  TOOLS.forEach((t, i) => {
+    const btn = document.createElement("button");
+    btn.className = "mgn-tool";
+    btn.style.background = t.bg; btn.style.color = t.fg;
+    btn.textContent = t.mark;
+    const activate = () => {
+      toolListHost.querySelectorAll(".mgn-tool").forEach((el, idx) => el.setAttribute("data-on", idx === i ? "true" : "false"));
+      toolNoteEl.textContent = t.note;
+      toolNoteEl.classList.remove("mgn-note-swap");
+      void toolNoteEl.offsetWidth;
+      toolNoteEl.classList.add("mgn-note-swap");
+    };
+    btn.addEventListener("pointerenter", activate);
+    btn.addEventListener("click", activate);
+    toolListHost.insertBefore(btn, toolListHost.firstElementChild);
+  });
+
+  const fTabsHost = document.getElementById("failure-tabs");
+  const fDetailHost = document.getElementById("failure-detail");
+  let activeFailure = 0;
+  function renderFailureLog() {
+    fTabsHost.innerHTML = FAILURES.map((f, idx) => `
+      <button class="failure-tab-link" data-active="${idx === activeFailure}" data-idx="${idx}">
+        ${f.tabLabel}
+      </button>`).join("");
+    const f = FAILURES[activeFailure];
+    fDetailHost.innerHTML = `
+      <h4 style="margin:0 0 12px;font-size:18px;font-weight:800;">${f.tabTitle}</h4>
+      <ul class="b-list">${f.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+    fTabsHost.querySelectorAll(".failure-tab-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFailure = Number(btn.dataset.idx);
+        renderFailureLog();
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    });
+  }
+  renderFailureLog();
+
+  function applySplitHeadings(scope = document) {
+    scope.querySelectorAll("[data-split]").forEach((el) => {
+      const txt = el.dataset.split;
+      el.setAttribute("aria-label", txt);
+      el.innerHTML = txt.split(" ").map((w, wi, arr) => {
+        const chars = Array.from(w).map((c) => `<span class="mgn-c"><span class="mgn-ci">${c}</span></span>`).join("");
+        return `<span class="mgn-w" aria-hidden="true">${chars}</span>${wi < arr.length - 1 ? " " : ""}`;
+      }).join("");
+    });
+    scope.querySelectorAll(".mgn-morph").forEach((path) => {
+      const m = underlineMorph(300, Number(path.dataset.seed || 10));
+      path.dataset.from = m.from; path.dataset.to = m.to;
+      path.setAttribute("d", m.to);
+    });
+  }
+
+  function hydratePenMarks(scope = document) {
+    scope.querySelectorAll(".mgn-mark-host").forEach((host) => {
+      const parent = host.parentElement;
+      if (!parent) return;
+      const kind = host.dataset.mark || "oval", seed = Number(host.dataset.seed || 1);
+      const padX = Number(host.dataset.padx || 8), padY = Number(host.dataset.pady || 5);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "mgn-mark"); svg.setAttribute("aria-hidden", "true");
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("class", "mgn-draw"); p.setAttribute("pathLength", "1");
+      svg.appendChild(p);
+      host.replaceWith(svg);
+
+      const drawMark = () => {
+        const w = parent.offsetWidth || 60, h = parent.offsetHeight || 24;
+        const W = Math.max(1, w + padX * 2), H = Math.max(1, h + padY * 2);
+        const d = kind === "oval" ? ovalPath(W, H, seed) : kind === "under" ? underlinePath(W, H, seed) : boxPath(w, h, seed);
+        svg.setAttribute("viewBox", kind === "box" ? `${-padX} ${-padY} ${W} ${H}` : `0 0 ${W} ${H}`);
+        svg.style.left = -padX + "px"; svg.style.top = -padY + "px";
+        svg.style.width = W + "px"; svg.style.height = H + "px";
+        svg.querySelector("path").setAttribute("d", d);
+      };
+      drawMark();
+      new ResizeObserver(drawMark).observe(parent);
+    });
+  }
+
+  /* =========================================================
+     6. DYNAMIC PERSONA RENDERING
+     ========================================================= */
+  let currentPersona = "all";
+  let animCtx = null;
+
+  function renderPersonaViews() {
+    const cfg = PERSONA_CONFIG[currentPersona];
+    const orderedProjects = cfg.order.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+
+    document.getElementById("persona-note").textContent = cfg.note;
+    document.getElementById("hello-bio").innerHTML = cfg.bioBullets.map((b) => `<li>${parseMarkedHTML(b, 100)}</li>`).join("");
+
+    const dealRow = document.getElementById("deal-row");
+    dealRow.innerHTML = orderedProjects.map((p, i) => {
+      const arr = arrowPaths([12, 2], [12, 24], i % 2 ? 0.25 : -0.25, 6);
+      return `
+        <div class="mgn-card">
+          <span class="mgn-card-tag mgn-hand" aria-hidden="true">
+            <span class="mgn-card-write">${p.tag}</span>
+            <svg viewBox="0 0 24 26" class="mgn-ink">
+              <path class="mgn-draw" pathLength="1" d="${arr.shaft}"/>
+              <path class="mgn-draw" pathLength="1" d="${arr.head}"/>
+            </svg>
+          </span>
+          <button data-jump="case-${p.id}" aria-label="${p.name} 폴더 열기">
+            ${appleFolderHTML(p, "deal", false)}
+          </button>
+          <span class="mgn-card-label"><span class="mgn-card-write">${p.shortName}</span></span>
+          <span class="mgn-card-sub">${p.folderSub}</span>
+        </div>`;
+    }).join("");
+
+    dealRow.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToSheet(btn.dataset.jump));
+    });
+
+    const mount = document.getElementById("case-studies-mount");
+    mount.innerHTML = orderedProjects.map((p, idx) => {
+      const tone = idx % 2 === 0 ? "paper" : "night";
+      const td = p.teardown;
+      return `
+        <section class="mgn-sheet mgn-case-wrap" data-tone="${tone}" data-sheet="case-${p.id}" data-label="${p.shortName}">
+          ${tone === "night" ? '<div class="mgn-sheet-bg" data-morph="true"></div>' : ""}
+          <div class="mgn-grain" aria-hidden="true"></div>
+          <div class="case-shell">
+            <div class="case-top-header">
+              <div class="case-title-group">
+                ${appleFolderHTML(p, "hdr-" + idx, true)}
+                <div>
+                  <div class="mgn-eyebrow mgn-hand" data-ink>
+                    <span class="mgn-write">${p.badge} · ${p.period}</span>
+                  </div>
+                  <div class="mgn-hd">
+                    <h2 class="mgn-display mgn-case-title" data-split="${p.name}">${p.name}</h2>
+                    <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+                      <path class="mgn-morph mgn-draw" pathLength="1" data-seed="${40 + idx}"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mgn-stats" data-ink>
+                ${p.stats.map((s, k) => `
+                  <div class="mgn-stat">
+                    <span class="mgn-stat-n mgn-hand mgn-mk">
+                      <span class="mgn-count" data-value="${s.value}" data-decimals="${s.decimals}">${s.value}</span>${s.suffix}
+                      <span class="mgn-mark-host" data-mark="oval" data-seed="${70 + idx * 3 + k}" data-padx="8" data-pady="3"></span>
+                    </span>
+                    <span class="mgn-stat-l">${s.label}</span>
+                  </div>`).join("")}
+              </div>
+            </div>
+
+            <div class="case-reading-grid">
+              <div class="case-col-left">
+                <div class="case-col-top">
+                  <div class="mgn-challenge" data-ink>
+                    <span class="mgn-challenge-l mgn-hand mgn-mk">
+                      <span class="mgn-write">핵심 과제:</span>
+                      <span class="mgn-mark-host" data-mark="oval" data-seed="${60 + idx}" data-padx="6" data-pady="4"></span>
+                    </span>
+                    <span class="mgn-challenge-t">${p.challenge}</span>
+                  </div>
+
+                  <ul class="b-list" data-ink>
+                    ${p.summaryBullets.map((b, bi) => `<li>${parseMarkedHTML(b, 200 + idx * 15 + bi * 3)}</li>`).join("")}
+                  </ul>
+
+                  <div class="strategy-open-list">
+                    ${td.pins.map((pin) => `
+                      <div class="strategy-open-row">
+                        <span class="strategy-open-tag">${pin.tag}</span>
+                        <span class="strategy-open-act">${pin.action}</span>
+                        <span class="strategy-open-met">${pin.metric}</span>
+                      </div>`).join("")}
+                  </div>
+                </div>
+
+                <div class="retro-open">
+                  <div class="retro-open-title">회고 및 최고 배운 점</div>
+                  <ul class="b-list">${p.retro.map((r) => `<li>${r}</li>`).join("")}</ul>
+                </div>
+              </div>
+
+              <div class="case-col-right">
+                <div class="ab-open" data-ab-project="${p.id}">
+                  <div class="ab-open-head">
+                    <span class="ab-open-tag">A/B 실험 시뮬레이터</span>
+                    <button class="ab-reset" type="button" style="display:none;">다시 풀기</button>
+                  </div>
+                  <p class="ab-question">${p.abTest.question}</p>
+                  <div class="ab-rows">
+                    <button class="ab-row-btn" data-choice="A" type="button">
+                      <span class="ab-radio">○</span>
+                      <div>
+                        <span class="ab-row-title mgn-mk">${p.abTest.optA.title}<span class="mgn-mark-host" data-mark="under" data-seed="${300 + idx * 2}" data-padx="1" data-pady="5"></span></span>
+                        <span class="ab-row-desc">${p.abTest.optA.desc}</span>
+                      </div>
+                      <span class="ab-row-metric" style="display:none;">${p.abTest.optA.metric}</span>
+                    </button>
+                    <button class="ab-row-btn" data-choice="B" type="button">
+                      <span class="ab-radio">○</span>
+                      <div>
+                        <span class="ab-row-title mgn-mk">${p.abTest.optB.title}<span class="mgn-mark-host" data-mark="under" data-seed="${301 + idx * 2}" data-padx="1" data-pady="5"></span></span>
+                        <span class="ab-row-desc">${p.abTest.optB.desc}</span>
+                      </div>
+                      <span class="ab-row-metric" style="display:none;">${p.abTest.optB.metric}</span>
+                    </button>
+                  </div>
+                  <div class="ab-insight" data-open="false"></div>
+                </div>
+
+                <div class="ba-open-grid">
+                  <div class="ba-open-col">
+                    <div class="ba-open-tag">BEFORE · ${td.before.title}</div>
+                    <div class="ba-open-metric">${td.before.metric}</div>
+                    <ul class="b-list">${td.before.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+                  </div>
+                  <div class="ba-open-col is-after">
+                    <div class="ba-open-tag">AFTER · ${td.after.title}</div>
+                    <div class="ba-open-metric">${td.after.metric}</div>
+                    <ul class="b-list">${td.after.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="evidence-row-section">
+              <div class="ev-single-row" data-cols="${p.photos.length}">
+                ${p.photos.map((ph) => `
+                  <div class="ev-item" data-ev-id="${ph.id}" data-ev-base="${ph.base}" data-ev-cap="${ph.caption}">
+                    <div class="ev-media">
+                      <img alt="${ph.caption}" />
+                      <label class="ev-placeholder">
+                        <span>images/${ph.base}.png (또는 .jpg)</span>
+                        <b>+ 사진 첨부</b>
+                        <input type="file" accept="image/*" style="display:none;" />
+                      </label>
+                    </div>
+                    <div class="ev-cap">${ph.caption}</div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }).join("");
+
+    hydrateEvidencePhotos();
+    bindCaseStudyInteractions();
+    applySplitHeadings(document);
+    hydratePenMarks(document);
+    renderTOC();
+    initAnimations();
+  }
+
+  function hydrateEvidencePhotos() {
+    document.querySelectorAll(".ev-item").forEach((slot) => {
+      const id = slot.dataset.evId, base = slot.dataset.evBase, cap = slot.dataset.evCap;
+      const storageKey = "kbj_ev_" + id;
+      const img = slot.querySelector("img"), ph = slot.querySelector(".ev-placeholder"), input = ph.querySelector("input");
+      const box = slot.querySelector(".ev-media");
+
+      loadWithExtensions(img, base, storageKey, () => {
+        ph.style.display = "grid";
+      });
+
+      box.addEventListener("click", (e) => {
+        if (img.style.display !== "none" && img.complete && img.naturalWidth > 0 && !e.target.closest(".ev-placeholder")) {
+          openLightbox(img.src, cap);
+        }
+      });
+      input.addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        compressAndSaveImage(f, storageKey, (url) => {
+          img.src = url; img.style.display = "block"; ph.style.display = "none";
+        });
+      });
+    });
+  }
+
+  function bindCaseStudyInteractions() {
+    document.querySelectorAll(".ab-open").forEach((box) => {
+      const proj = PROJECTS.find((p) => p.id === box.dataset.abProject);
+      const rows = box.querySelectorAll(".ab-row-btn");
+      const resetBtn = box.querySelector(".ab-reset");
+      const insightEl = box.querySelector(".ab-insight");
+
+      const pick = (choice) => {
+        const ok = choice === proj.abTest.winner;
+        insightEl.innerHTML = `<b style="color:var(--mgn-pen);">${ok ? "정답입니다!" : "실제 승자는 " + proj.abTest.winner + "안입니다."}</b> ${proj.abTest.insight}`;
+        insightEl.setAttribute("data-open", "true");
+        resetBtn.style.display = "inline";
+        rows.forEach((r) => {
+          r.disabled = true;
+          const c = r.dataset.choice;
+          const win = c === proj.abTest.winner;
+          r.setAttribute("data-picked", c === choice ? "true" : "false");
+          r.setAttribute("data-winner", win ? "true" : "false");
+          r.querySelector(".ab-radio").textContent = win ? "●" : "○";
+          r.querySelector(".ab-row-metric").style.display = "inline";
+        });
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      };
+
+      rows.forEach((r) => r.addEventListener("click", () => pick(r.dataset.choice)));
+      resetBtn.addEventListener("click", () => {
+        insightEl.setAttribute("data-open", "false");
+        resetBtn.style.display = "none";
+        rows.forEach((r) => {
+          r.disabled = false;
+          r.removeAttribute("data-picked"); r.removeAttribute("data-winner");
+          r.querySelector(".ab-radio").textContent = "○";
+          r.querySelector(".ab-row-metric").style.display = "none";
+        });
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    });
+  }
+
+  /* =========================================================
+     7. NAVIGATION & TOC
+     ========================================================= */
+  function jumpToSheet(id) {
+    const el = document.querySelector(`[data-sheet="${id}"]`);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY;
+    if (reducedMotion() || !window.gsap) window.scrollTo(0, y);
+    else gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1.2, ease: "power3.inOut" });
+  }
+
+  function renderTOC() {
+    const sheets = Array.from(document.querySelectorAll("[data-sheet]"));
+    const tocList = document.getElementById("toc-list");
+    tocList.innerHTML = sheets.map((s, idx) => `
+      <li>
+        <button data-toc-jump="${s.dataset.sheet}">
+          <small>${pad2(idx + 1)}</small>
+          <span class="mgn-mk">
+            ${s.dataset.label}
+            <span class="mgn-mark-host" data-mark="under" data-seed="${200 + idx}" data-padx="1" data-pady="6"></span>
+          </span>
+        </button>
+      </li>`).join("");
+    hydratePenMarks(tocList);
+    tocList.querySelectorAll("[data-toc-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => { setTocOpen(false); jumpToSheet(btn.dataset.tocJump); });
+    });
+  }
+
+  const tocOverlay = document.getElementById("toc-overlay");
+  const tocOpenBtn = document.getElementById("toc-open-btn");
+  function setTocOpen(open) {
+    tocOverlay.setAttribute("data-open", open ? "true" : "false");
+    tocOverlay.setAttribute("aria-hidden", open ? "false" : "true");
+    tocOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  tocOpenBtn.addEventListener("click", () => setTocOpen(tocOverlay.getAttribute("data-open") !== "true"));
+  document.getElementById("toc-close-btn").addEventListener("click", () => setTocOpen(false));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { setTocOpen(false); closeLightbox(); }
+  });
+  document.getElementById("back-to-top-btn").addEventListener("click", () => jumpToSheet("cover"));
+
+  document.querySelectorAll("#persona-pills .persona-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.persona;
+      if (next === currentPersona) return;
+      currentPersona = next;
+      document.querySelectorAll("#persona-pills .persona-link").forEach((b) => b.setAttribute("data-active", b === btn ? "true" : "false"));
+      renderPersonaViews();
+    });
+  });
+
+  /* =========================================================
+     8. COVER CANVAS & TRAITS PARALLAX
+     ========================================================= */
+  (function initCoverCanvas() {
+    const cv = document.getElementById("ink-canvas"), host = cv.parentElement;
+    if (!cv || !host || reducedMotion()) return;
+    const ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => { cv.width = Math.round(host.clientWidth * dpr); cv.height = Math.round(host.clientHeight * dpr); };
+    resize();
+    new ResizeObserver(resize).observe(host);
+    const pts = [], LIFE = 950;
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const now = performance.now();
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#e0613a";
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        if (b.gap) continue;
+        const life = 1 - (now - b.t) / LIFE;
+        ctx.globalAlpha = clamp(life, 0, 1) * 0.85;
+        ctx.lineWidth = (0.5 + 2.1 * life) * dpr;
+        ctx.beginPath(); ctx.moveTo(a.x * dpr, a.y * dpr); ctx.lineTo(b.x * dpr, b.y * dpr); ctx.stroke();
+      }
+      if (pts.length) raf = requestAnimationFrame(draw);
+    };
+    host.addEventListener("pointermove", (e) => {
+      const r = host.getBoundingClientRect(), now = performance.now(), last = pts[pts.length - 1];
+      pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: now, gap: !last || now - last.t > 90 });
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+  })();
+
+  const traitsStage = document.getElementById("traits-stage"), portraitBox = document.getElementById("portrait-box");
+  traitsStage.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || reducedMotion() || !window.gsap) return;
+    const r = traitsStage.getBoundingClientRect();
+    const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(traitsLayer, { x: dx * 18, y: dy * 14, duration: 0.8, ease: "power3.out", overwrite: "auto" });
+    gsap.to(portraitBox, { x: -dx * 8, y: -dy * 6, duration: 0.8, ease: "power3.out", overwrite: "auto" });
+  });
+  traitsStage.addEventListener("pointerleave", () => {
+    if (window.gsap) gsap.to([traitsLayer, portraitBox], { x: 0, y: 0, duration: 1, ease: "power3.out", overwrite: "auto" });
+  });
+
+  /* =========================================================
+     9. GSAP ANIMATION ENGINE
+     ========================================================= */
+  if (window.gsap) {
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+    if (window.MorphSVGPlugin) gsap.registerPlugin(MorphSVGPlugin);
+  }
+
+  let coverPlayed = false;
+  function initAnimations() {
+    if (!window.gsap) return;
+    if (animCtx) animCtx.revert();
+
+    const W0 = "inset(-40% 100% -40% -6%)", W1 = "inset(-40% -14% -40% -6%)";
+    const secLabel = document.getElementById("bar-sec-label");
+
+    animCtx = gsap.context(() => {
+      document.querySelectorAll("[data-sheet]").forEach((el) => {
+        ScrollTrigger.create({
+          trigger: el, start: "top 40%", end: "bottom 40%",
+          onToggle: (s) => { if (s.isActive && secLabel) secLabel.textContent = el.dataset.label || ""; }
+        });
+      });
+      gsap.to("#scroll-progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "#app", start: "top top", end: "bottom bottom", scrub: true } });
+
+      if (reducedMotion()) return;
+
+      const cover = document.querySelector(".mgn-cover");
+      if (cover) {
+        if (!coverPlayed) {
+          coverPlayed = true;
+          const intro = gsap.timeline({ delay: 0.15 });
+          intro.fromTo(cover.querySelectorAll(".mgn-li"), { yPercent: 118, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 1.15, ease: "expo.out", stagger: 0.045 }, 0);
+          intro.fromTo(cover.querySelectorAll(".mgn-draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut", stagger: 0.1 }, 0.8);
+          intro.fromTo(cover.querySelectorAll(".mgn-star-s"), { scale: 0, rotate: -180 }, { scale: 1, rotate: 0, duration: 0.8, ease: "back.out(3)" }, 1.1);
+        }
+        const letters = cover.querySelectorAll(".mgn-l"), n = letters.length;
+        const out = gsap.timeline({ scrollTrigger: { trigger: cover, start: "top top", end: "bottom top", scrub: 0.6 } });
+        letters.forEach((l, i) => {
+          const R = rand(i + 3);
+          out.to(l, { x: (i - (n - 1) / 2) * 20, y: -70 - R() * 140, rotation: (R() - 0.5) * 30, ease: "none" }, 0);
+        });
+
+        const starG = cover.querySelector(".mgn-star-g");
+        if (starG) {
+          const ph = { t: 0.15 };
+          const spin = gsap.to(ph, {
+            t: 1.15, duration: 7, ease: "none", repeat: -1,
+            onUpdate: () => {
+              const o = orbitPoint(ph.t % 1, 92, 30, (-18 * Math.PI) / 180);
+              starG.setAttribute("transform", `translate(${o.x.toFixed(2)} ${o.y.toFixed(2)})`);
+              starG.style.opacity = o.front ? "1" : "0.3";
+            }
+          });
+          ScrollTrigger.create({ trigger: cover, start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? spin.play() : spin.pause()) });
+        }
+      }
+
+      document.querySelectorAll(".mgn-hd").forEach((hd) => {
+        gsap.fromTo(hd.querySelectorAll(".mgn-ci"), { yPercent: 115, rotate: 5 }, {
+          yPercent: 0, rotate: 0, duration: 0.95, ease: "expo.out", stagger: 0.03,
+          scrollTrigger: { trigger: hd, start: "top 94%", once: true }
+        });
+        const path = hd.querySelector(".mgn-morph");
+        if (path && path.dataset.from && path.dataset.to && window.MorphSVGPlugin) {
+          gsap.set(path, { attr: { d: path.dataset.from } });
+          gsap.timeline({ scrollTrigger: { trigger: hd, start: "top 92%", end: "top 32%", scrub: 0.75 } })
+            .fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "none" }, 0)
+            .to(path, { morphSVG: path.dataset.to, duration: 1, ease: "none" }, 0);
+        }
+      });
+
+      document.querySelectorAll("[data-ink]").forEach((g) => {
+        const own = (sel) => Array.from(g.querySelectorAll(sel)).filter((el) => el.closest("[data-ink]") === g);
+        const writes = own(".mgn-write"), strokes = own(".mgn-draw");
+        const tl = gsap.timeline({ scrollTrigger: { trigger: g, start: "top 92%", once: true } });
+        if (writes.length) tl.fromTo(writes, { clipPath: W0 }, { clipPath: W1, duration: 0.9, ease: "power1.inOut", stagger: 0.12 }, 0);
+        if (strokes.length) tl.fromTo(strokes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut", stagger: 0.08 }, 0.12);
+      });
+
+      document.querySelectorAll(".mgn-count").forEach((el) => {
+        const target = parseFloat(el.dataset.value || "0"), dec = parseInt(el.dataset.decimals || "0", 10), obj = { v: 0 };
+        gsap.to(obj, {
+          v: target, duration: 1.6, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 94%", once: true },
+          onUpdate: () => { el.textContent = dec > 0 ? obj.v.toFixed(dec) : Math.round(obj.v).toLocaleString("en-US"); }
+        });
+      });
+
+      document.querySelectorAll('.mgn-sheet-bg[data-morph="true"]').forEach((bg) => {
+        gsap.fromTo(bg, { clipPath: "inset(80px 4% 0px 4% round 56px)" }, {
+          clipPath: "inset(0px 0% 0px 0% round 0px)", ease: "none",
+          scrollTrigger: { trigger: bg.parentElement, start: "top bottom", end: "top 8%", scrub: 0.5 }
+        });
+      });
+
+      const dealSec = document.querySelector(".mgn-deal");
+      if (dealSec) {
+        const cards = Array.from(dealSec.querySelectorAll(".mgn-card")), n = cards.length;
+        const toCentre = (el, axis) => {
+          const row = el.parentElement;
+          return axis === "x" ? row.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2) : row.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2);
+        };
+        const tl = gsap.timeline({ scrollTrigger: { trigger: dealSec, start: "top top", end: "bottom bottom", scrub: 0.65, invalidateOnRefresh: true } });
+        cards.forEach((el, i) => {
+          const R = rand(i + 7);
+          tl.fromTo(el,
+            { x: () => toCentre(el, "x") + (R() - 0.5) * 40, y: () => toCentre(el, "y") + (R() - 0.5) * 30 - (n - i) * 2, rotation: (R() - 0.5) * 28, scale: 0.9 },
+            { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: "power2.inOut" },
+            0.2 + (n - 1 - i) * 0.14
+          );
+        });
+        tl.fromTo(dealSec.querySelectorAll(".mgn-card-write"), { clipPath: W0 }, { clipPath: W1, duration: 0.45, stagger: 0.08, ease: "none" }, ">-0.25");
+        tl.fromTo(dealSec.querySelectorAll(".mgn-card-tag .mgn-draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, stagger: 0.04, ease: "none" }, "<0.1");
+        tl.to({}, { duration: 0.35 });
+      }
+    });
+
+    ScrollTrigger.refresh();
+  }
+
+  renderPersonaViews();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  }
+})();
+</script>
+</body>
+</html>
