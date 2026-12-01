@@ -51,7 +51,7 @@
     .mgn-hand { font-family: var(--font-main); color: var(--mgn-pen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
     .mgn-p { font-size: clamp(14px, 1.08cqi, 16px); line-height: 1.78; color: var(--fg); margin: 0; }
     .mgn-muted { color: var(--muted); }
-    .mgn-h2 { font-size: clamp(44px, 7cqi, 114px); margin: 0; color: var(--fg); }
+    .mgn-h2 { font-size: clamp(44px, 6.2cqi, 96px); margin: 0; color: var(--fg); }
 
     /* Frameless Bullet Lists */
     .b-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -191,10 +191,11 @@
 
     .mgn-cover-meta {
       position: absolute; left: clamp(20px, 5.5cqi, 96px); right: clamp(20px, 5.5cqi, 96px); bottom: clamp(20px, 3cqi, 40px);
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px;
       font-size: 12px; letter-spacing: 0.06em; color: var(--muted); z-index: 2;
     }
-    .mgn-hint { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--mgn-pen); }
+    .mgn-cover-meta > :last-child { justify-self: end; }
+    .mgn-hint { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--mgn-pen); justify-self: center; }
     .mgn-hint svg { width: 20px; height: 36px; animation: mgn-bob 2.2s ease-in-out infinite; }
     @keyframes mgn-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
 
@@ -202,9 +203,12 @@
     .mgn-two { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 6cqi, 100px); align-items: center; max-width: 1440px; margin: 0 auto; }
     .mgn-traits { position: relative; width: 100%; max-width: 520px; aspect-ratio: 500 / 500; margin: 0 auto; overflow: visible; }
     .mgn-portrait { position: absolute; left: 28%; top: 18%; width: 44%; height: 64%; }
-    .mgn-portrait-img { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: #ffffff; }
-    .mgn-portrait-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; transform: scale(1); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .mgn-portrait:hover .mgn-portrait-img img { transform: scale(1.04); }
+    .mgn-portrait-img { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; background: #ffffff; }
+    .mgn-portrait-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 12%;
+      transform: scale(1.01); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .mgn-portrait:hover .mgn-portrait-img img { transform: scale(1.06); }
     .portrait-fallback {
       position: absolute; inset: 0; display: none; place-content: center; text-align: center;
       padding: 16px; background: color-mix(in oklab, var(--mgn-ink) 6%, var(--mgn-paper)); gap: 8px;
@@ -227,15 +231,19 @@
     .open-kpi strong { display: block; font-size: clamp(18px, 1.7cqi, 24px); font-weight: 800; letter-spacing: -0.03em; color: var(--mgn-pen); }
     .open-kpi span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
 
-    /* Background & Open Pentagon Radar */
-    .mgn-edu { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: clamp(32px, 6cqi, 100px); max-width: 1440px; margin: 0 auto; align-items: center; }
-    .mgn-edu-list { list-style: none; padding: 0; margin: clamp(26px, 3.2cqi, 44px) 0 0; display: grid; gap: clamp(18px, 2cqi, 26px); }
+    /* Background & Balanced Pentagon Radar (1:1 Split & Scaled Radar to Match Height) */
+    .mgn-edu {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(36px, 6cqi, 100px); max-width: 1440px; margin: 0 auto; align-items: start;
+    }
+    .mgn-edu .mgn-h2 { font-size: clamp(40px, 5.2cqi, 78px); }
+    .mgn-edu-list { list-style: none; padding: 0; margin: clamp(28px, 3.2cqi, 42px) 0 0; display: grid; gap: clamp(20px, 2.2cqi, 28px); }
     .mgn-edu-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; }
     .mgn-edu-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mgn-pen); transform: translateY(-2px); }
-    .mgn-edu-t { font-weight: 700; font-size: clamp(15px, 1.2cqi, 18px); }
-    .mgn-edu-s { font-size: clamp(13px, 1cqi, 14.5px); color: var(--muted); margin-top: 4px; line-height: 1.55; }
-    .radar-open-block h3 { font-size: clamp(24px, 2.6cqi, 36px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 6px; }
-    .radar-wrap { width: 100%; max-width: 380px; margin: 14px auto 0; }
+    .mgn-edu-t { font-weight: 700; font-size: clamp(15px, 1.2cqi, 18px); line-height: 1.5; }
+    .mgn-edu-s { font-size: clamp(13px, 1cqi, 14.5px); color: var(--muted); margin-top: 5px; line-height: 1.55; }
+    .radar-open-block { display: flex; flex-direction: column; }
+    .radar-wrap { width: 100%; max-width: 500px; margin: clamp(14px, 1.8cqi, 24px) auto 0; }
 
     /* Toolkit & Failure Log */
     .mgn-skills { max-width: 1440px; margin: 0 auto; }
@@ -305,23 +313,32 @@
     }
     .apple-folder-icon svg { width: 100%; height: 100%; }
 
-    /* Case Studies */
+    /* Case Studies — Folder Icon Matched 1:1 to Title Font Size */
     .case-shell { max-width: 1380px; margin: 0 auto; display: grid; gap: clamp(32px, 4cqi, 52px); }
 
     .case-top-header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px;
       padding-bottom: 24px; border-bottom: 1px solid var(--rule);
     }
-    .case-title-group { display: flex; align-items: center; gap: clamp(16px, 2.2cqi, 26px); }
+    .case-title-wrap { display: grid; gap: 10px; }
+    .case-title-line {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(10px, 1.3cqi, 16px);
+      --title-size: clamp(32px, 4.4cqi, 64px);
+    }
     .case-folder-mini {
-      position: relative; flex: none; width: clamp(64px, 6.8cqi, 86px); aspect-ratio: 120 / 98;
-      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
+      position: relative; flex: none;
+      height: var(--title-size);
+      width: calc(var(--title-size) * 120 / 98);
+      margin-top: 2px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
     }
     .case-folder-mini svg.folder-shell { width: 100%; height: 100%; display: block; }
     .case-folder-mini .apple-folder-icon { width: 34%; height: 40%; top: 61%; }
 
-    .mgn-eyebrow { font-size: clamp(13px, 1.15cqi, 16px); margin-bottom: 4px; }
-    .mgn-case-title { font-size: clamp(32px, 4.4cqi, 64px); margin: 0; color: var(--fg); line-height: 1.06; }
+    .mgn-eyebrow { font-size: clamp(13px, 1.15cqi, 16px); }
+    .mgn-case-title { font-size: var(--title-size); margin: 0; color: var(--fg); line-height: 1.04; }
 
     .mgn-stats { display: flex; flex-wrap: wrap; gap: clamp(18px, 2.6cqi, 36px); }
     .mgn-stat { display: flex; align-items: center; gap: 10px; }
@@ -389,9 +406,7 @@
     .ba-open-col .b-list { gap: 8px; }
     .ba-open-col .b-list li { font-size: 13px; line-height: 1.55; }
 
-    /* =========================================================
-       EVIDENCE PHOTO ROW — ZERO ZOOM / ZERO CROP (ABSOLUTE CONTAIN)
-       ========================================================= */
+    /* Full-Width Evidence Photo Row */
     .evidence-row-section { padding-top: 4px; }
     .ev-single-row { display: grid; gap: clamp(16px, 2cqi, 26px); }
     .ev-single-row[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -399,27 +414,16 @@
 
     .ev-item { display: grid; gap: 10px; }
     .ev-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border-radius: 16px;
-      background: var(--media-bg);
-      cursor: zoom-in;
+      position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+      border-radius: 16px; background: var(--media-bg); cursor: zoom-in;
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .ev-item:hover .ev-media { transform: translateY(-4px); }
     .ev-media img {
-      position: absolute;
-      inset: 12px;
-      width: calc(100% - 24px);
-      height: calc(100% - 24px);
-      max-width: calc(100% - 24px);
-      max-height: calc(100% - 24px);
-      object-fit: contain;
-      object-position: center;
-      margin: auto;
-      border-radius: 8px;
+      position: absolute; inset: 12px;
+      width: calc(100% - 24px); height: calc(100% - 24px);
+      max-width: calc(100% - 24px); max-height: calc(100% - 24px);
+      object-fit: contain; object-position: center; margin: auto; border-radius: 8px;
     }
     .ev-placeholder {
       position: absolute; inset: 0; display: none; place-content: center; text-align: center;
@@ -440,24 +444,17 @@
     .lightbox-cap { color: #f0eee9; font-size: 14px; font-weight: 600; text-align: center; }
     .lightbox-close { position: fixed; top: 20px; right: 26px; color: #fff; font-size: 15px; font-weight: 700; }
 
-    /* =========================================================
-       THANKS SHEET — ORIGINAL MARGINALIA TEMPLATE DESIGN
-       (Avatar with oval above Thank you + Email & Phone below)
-       ========================================================= */
+    /* Thanks */
     .mgn-thanks {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(36px, 6cqi, 100px); align-items: center; max-width: 1440px; margin: 0 auto; min-height: calc(var(--mgn-h) - 220px);
     }
-    .mgn-avatar {
-      position: relative; width: clamp(96px, 9.5cqi, 136px); aspect-ratio: 1;
-    }
+    .mgn-avatar { position: relative; width: clamp(96px, 9.5cqi, 136px); aspect-ratio: 1; }
     .mgn-avatar-circle {
       width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #ffffff;
       display: grid; place-items: center; font-weight: 800; font-size: 28px; color: var(--mgn-night);
     }
-    .mgn-avatar-circle img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
-    }
+    .mgn-avatar-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
     .mgn-thanks-title { font-size: clamp(54px, 7.2cqi, 118px); margin: clamp(20px, 2.5cqi, 32px) 0 0; color: var(--fg); }
 
     .mgn-touch { margin-top: clamp(22px, 2.6cqi, 34px); display: grid; gap: 10px; font-size: clamp(14px, 1.1cqi, 16px); }
@@ -521,7 +518,7 @@
   <!-- Top Bar -->
   <div class="mgn-top">
     <div class="mgn-bar">
-      <span>2026</span>
+      <span aria-hidden="true"></span>
       <button class="mgn-bar-btn" id="toc-open-btn" aria-expanded="false" aria-haspopup="true">
         Selected Work
         <span class="mgn-mark-host" data-mark="oval" data-seed="4" data-padx="2" data-pady="2"></span>
@@ -573,7 +570,7 @@
     </div>
 
     <div class="mgn-cover-meta">
-      <span>Seoul — 2026</span>
+      <span aria-hidden="true"></span>
       <span class="mgn-hint" aria-hidden="true">
         scroll
         <svg viewBox="0 0 22 40" class="mgn-ink">
@@ -602,8 +599,8 @@
               </label>
             </div>
           </div>
-          <span class="mgn-mark-host" data-mark="box" data-seed="21" data-padx="10" data-pady="10"></span>
-          <span class="mgn-mark-host" data-mark="box" data-seed="22" data-padx="16" data-pady="16"></span>
+          <span class="mgn-mark-host" data-mark="box" data-seed="21" data-padx="0" data-pady="0"></span>
+          <span class="mgn-mark-host" data-mark="box" data-seed="22" data-padx="6" data-pady="6"></span>
         </div>
         <div id="traits-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
       </div>
@@ -632,7 +629,7 @@
     </div>
   </section>
 
-  <!-- Sheet 3: Background -->
+  <!-- Sheet 3: Background & Balanced Pentagon Radar -->
   <section class="mgn-sheet" data-tone="paper" data-sheet="education" data-label="background">
     <div class="mgn-grain" aria-hidden="true"></div>
     <div class="mgn-edu">
@@ -658,14 +655,14 @@
           </li>
           <li>
             <div>
-              <div class="mgn-edu-t"><span class="mgn-mk">한국대학생인재협회 (KAT) 44기 숏폼마케팅<span class="mgn-mark-host" data-mark="oval" data-seed="32" data-padx="10" data-pady="5"></span></span></div>
+              <div class="mgn-edu-t"><span class="mgn-mk">한국대학생인재협회 (KAT) 44기 숏폼마케팅<span class="mgn-mark-host" data-mark="oval" data-seed="32" data-padx="14" data-pady="9"></span></span></div>
               <div class="mgn-edu-s">‘이십춘기’ 리브랜딩 &amp; 썸네일 CTR 최적화 · 멀티플랫폼 총 조회수 58,350회 · 유튜브 43,364회 (2025.06 – 2025.08)</div>
             </div>
           </li>
           <li>
             <div>
               <div class="mgn-edu-t">
-                <span class="mgn-mk">스포츠 마케팅 동아리 TRIZE’S<span class="mgn-mark-host" data-mark="oval" data-seed="33" data-padx="10" data-pady="5"></span></span> 부회장 · 홍보팀장
+                <span class="mgn-mk">스포츠 마케팅 동아리 TRIZE’S<span class="mgn-mark-host" data-mark="oval" data-seed="33" data-padx="14" data-pady="9"></span></span> 부회장 · 홍보팀장
               </div>
               <div class="mgn-edu-s">유튜브 숏폼 채널 ‘스별’ 기획·운영(누적 조회수 197.3만·구독자 562명) / EPL 골든벨 총괄 / 후원사 촬영 리드 (2025.03 – 현재)</div>
             </div>
@@ -674,8 +671,13 @@
       </div>
 
       <div class="radar-open-block" data-ink>
-        <h3>역량 분포</h3>
-        <p class="mgn-p mgn-muted" style="font-size:13.5px;">
+        <div class="mgn-hd">
+          <h2 class="mgn-display mgn-h2" data-split="역량 분포">역량 분포</h2>
+          <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+            <path class="mgn-morph mgn-draw" pathLength="1" data-seed="17"></path>
+          </svg>
+        </div>
+        <p class="mgn-p mgn-muted" style="font-size:14px; margin-top:16px;">
           프로젝트 전반에서 검증된 5대 핵심 마케팅 역량의 균형입니다.
         </p>
         <div class="radar-wrap" id="pentagon-radar-host"></div>
@@ -746,7 +748,7 @@
   <!-- Dynamic Case Studies Mount Point -->
   <div id="case-studies-mount"></div>
 
-  <!-- Sheet Last: Thank You (Original Marginalia Layout: Avatar + Thank you + Email & Phone) -->
+  <!-- Sheet Last: Thank You (Footer without 'Marketing Portfolio 2026.11') -->
   <section class="mgn-sheet" data-tone="night" data-sheet="thanks" data-label="thank you">
     <div class="mgn-sheet-bg" data-morph="true"></div>
     <div class="mgn-grain" aria-hidden="true"></div>
@@ -802,7 +804,6 @@
     </div>
 
     <footer class="mgn-foot">
-      <span>Marketing Portfolio 2026.11</span>
       <span>김병재</span>
       <button id="back-to-top-btn">
         back to top
@@ -857,10 +858,10 @@
   }
   function ovalPath(w, h, seed) {
     const R = rand(seed), cx = w / 2, cy = h / 2, rx = Math.max(4, w / 2 - 3), ry = Math.max(4, h / 2 - 3);
-    const start = -2.5 + R() * 0.6, sweep = Math.PI * 2 * (1.1 + R() * 0.08), pts = [];
+    const start = -2.5 + R() * 0.6, sweep = Math.PI * 2 * (1.06 + R() * 0.05), pts = [];
     for (let i = 0; i <= 28; i++) {
-      const t = i / 28, a = start + sweep * t, k = 1.04 - 0.09 * t + (R() - 0.5) * 0.03;
-      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k + (t - 0.5) * 2]);
+      const t = i / 28, a = start + sweep * t, k = 1.02 - 0.05 * t + (R() - 0.5) * 0.025;
+      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k + (t - 0.5) * 1.5]);
     }
     return smoothPath(pts);
   }
@@ -871,8 +872,8 @@
     return smoothPath(pts) + "Q" + r1(end[0] + 3) + " " + r1(end[1] + 1.5) + " " + r1(end[0] - 6) + " " + r1(y + 2.6) + "L" + r1(w * (0.6 - R() * 0.2)) + " " + r1(y + 3.2 + R());
   }
   function boxPath(w, h, seed) {
-    const R = rand(seed), j = () => (R() - 0.5) * 4, o = 6;
-    return `M${r1(-o + j())} ${r1(2 + j())}L${r1(w + o + j())} ${r1(j())}M${r1(w - 2 + j())} ${r1(-o + j())}L${r1(w + j())} ${r1(h + o + j())}M${r1(w + o + j())} ${r1(h - 2 + j())}L${r1(-o + j())} ${r1(h + j())}M${r1(2 + j())} ${r1(h + o + j())}L${r1(j())} ${r1(-o + j())}`;
+    const R = rand(seed), j = () => (R() - 0.5) * 3, o = 4;
+    return `M${r1(-o + j())} ${r1(j())}L${r1(w + o + j())} ${r1(j())}M${r1(w + j())} ${r1(-o + j())}L${r1(w + j())} ${r1(h + o + j())}M${r1(w + o + j())} ${r1(h + j())}L${r1(-o + j())} ${r1(h + j())}M${r1(j())} ${r1(h + o + j())}L${r1(j())} ${r1(-o + j())}`;
   }
   function arrowPaths(a, b, bend = 0.2, head = 9) {
     const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
@@ -914,7 +915,7 @@
     return text.replace(/\*([^*]+)\*|\[([^\]]+)\]/g, (_, u, o) => {
       i++;
       if (u !== undefined) return `<span class="mgn-mk">${u}<span class="mgn-mark-host" data-mark="under" data-seed="${seedBase + i}" data-padx="1" data-pady="6"></span></span>`;
-      return `<span class="mgn-mk">${o}<span class="mgn-mark-host" data-mark="oval" data-seed="${seedBase + i}" data-padx="8" data-pady="3"></span></span>`;
+      return `<span class="mgn-mk">${o}<span class="mgn-mark-host" data-mark="oval" data-seed="${seedBase + i}" data-padx="10" data-pady="6"></span></span>`;
     });
   }
 
@@ -954,12 +955,8 @@
     imgEl.addEventListener("error", () => {
       if (localStorage.getItem(storageKey)) return;
       idx++;
-      if (idx < candidates.length) {
-        imgEl.src = candidates[idx];
-      } else {
-        imgEl.style.display = "none";
-        onAllFail();
-      }
+      if (idx < candidates.length) imgEl.src = candidates[idx];
+      else { imgEl.style.display = "none"; onAllFail(); }
     });
     imgEl.src = candidates[0];
   }
@@ -1399,12 +1396,12 @@
   ];
 
   /* =========================================================
-     4. PENTAGON RADAR & LIGHTBOX
+     4. PENTAGON RADAR (SCALED FOR LEFT/RIGHT VISUAL BALANCE) & LIGHTBOX
      ========================================================= */
   function renderPentagonRadar(hostId, data) {
     const host = document.getElementById(hostId);
     if (!host) return;
-    const cx = 180, cy = 158, R = 92, n = data.length;
+    const cx = 190, cy = 176, R = 114, n = data.length;
     const pt = (idx, radius) => {
       const a = -Math.PI / 2 + (2 * Math.PI * idx) / n;
       return [cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, a];
@@ -1427,23 +1424,23 @@
 
     let dots = "";
     dataPts.forEach(([x, y]) => {
-      dots += `<circle cx="${r1(x)}" cy="${r1(y)}" r="4.5" fill="var(--mgn-pen)" stroke="var(--mgn-paper)" stroke-width="1.5" />`;
+      dots += `<circle cx="${r1(x)}" cy="${r1(y)}" r="5" fill="var(--mgn-pen)" stroke="var(--mgn-paper)" stroke-width="1.5" />`;
     });
 
     let labels = "";
     data.forEach((d, i) => {
-      const [lx, ly, ang] = pt(i, R + 22);
+      const [lx, ly, ang] = pt(i, R + 24);
       const cos = Math.cos(ang), sin = Math.sin(ang);
       const anchor = Math.abs(cos) < 0.18 ? "middle" : cos > 0 ? "start" : "end";
-      const baseY = sin < -0.5 ? ly - 6 : sin > 0.5 ? ly + 12 : ly + 4;
-      labels += `<text x="${r1(lx)}" y="${r1(baseY)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="var(--fg)">${d.label}</text>`;
+      const baseY = sin < -0.5 ? ly - 6 : sin > 0.5 ? ly + 14 : ly + 4;
+      labels += `<text x="${r1(lx)}" y="${r1(baseY)}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--fg)">${d.label}</text>`;
     });
 
     host.innerHTML = `
-      <svg viewBox="0 0 360 310" role="img" aria-label="5대 마케팅 역량 균형 오각형 레이더 그래프" style="width:100%;height:auto;overflow:visible;">
+      <svg viewBox="0 0 380 340" role="img" aria-label="5대 마케팅 역량 균형 오각형 레이더 그래프" style="width:100%;height:auto;overflow:visible;">
         ${gridPolys}
         ${spokes}
-        <polygon points="${polyStr}" fill="rgba(224, 97, 58, 0.16)" stroke="var(--mgn-pen)" stroke-width="2.2" stroke-linejoin="round" />
+        <polygon points="${polyStr}" fill="rgba(224, 97, 58, 0.16)" stroke="var(--mgn-pen)" stroke-width="2.4" stroke-linejoin="round" />
         ${dots}
         ${labels}
       </svg>`;
@@ -1575,7 +1572,6 @@
   }
   renderFailureLog();
 
-  // Contact copy buttons (Email & Phone in Thank You)
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     let t = 0;
     btn.addEventListener("click", () => {
@@ -1586,11 +1582,8 @@
         clearTimeout(t);
         t = setTimeout(() => badge.setAttribute("data-on", "false"), 1800);
       };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(val).then(show, show);
-      } else {
-        show();
-      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(val).then(show, show);
+      else show();
     });
   });
 
@@ -1684,12 +1677,12 @@
           <div class="mgn-grain" aria-hidden="true"></div>
           <div class="case-shell">
             <div class="case-top-header">
-              <div class="case-title-group">
-                ${appleFolderHTML(p, "hdr-" + idx, true)}
-                <div>
-                  <div class="mgn-eyebrow mgn-hand" data-ink>
-                    <span class="mgn-write">${p.badge} · ${p.period}</span>
-                  </div>
+              <div class="case-title-wrap">
+                <div class="mgn-eyebrow mgn-hand" data-ink>
+                  <span class="mgn-write">${p.badge} · ${p.period}</span>
+                </div>
+                <div class="case-title-line">
+                  ${appleFolderHTML(p, "hdr-" + idx, true)}
                   <div class="mgn-hd">
                     <h2 class="mgn-display mgn-case-title" data-split="${p.name}">${p.name}</h2>
                     <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
@@ -1704,7 +1697,7 @@
                   <div class="mgn-stat">
                     <span class="mgn-stat-n mgn-hand mgn-mk">
                       <span class="mgn-count" data-value="${s.value}" data-decimals="${s.decimals}">${s.value}</span>${s.suffix}
-                      <span class="mgn-mark-host" data-mark="oval" data-seed="${70 + idx * 3 + k}" data-padx="8" data-pady="3"></span>
+                      <span class="mgn-mark-host" data-mark="oval" data-seed="${70 + idx * 3 + k}" data-padx="10" data-pady="6"></span>
                     </span>
                     <span class="mgn-stat-l">${s.label}</span>
                   </div>`).join("")}
@@ -1717,7 +1710,7 @@
                   <div class="mgn-challenge" data-ink>
                     <span class="mgn-challenge-l mgn-hand mgn-mk">
                       <span class="mgn-write">핵심 과제:</span>
-                      <span class="mgn-mark-host" data-mark="oval" data-seed="${60 + idx}" data-padx="6" data-pady="4"></span>
+                      <span class="mgn-mark-host" data-mark="oval" data-seed="${60 + idx}" data-padx="8" data-pady="6"></span>
                     </span>
                     <span class="mgn-challenge-t">${p.challenge}</span>
                   </div>
