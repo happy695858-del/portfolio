@@ -203,8 +203,8 @@
     .mgn-traits { position: relative; width: 100%; max-width: 520px; aspect-ratio: 500 / 500; margin: 0 auto; overflow: visible; }
     .mgn-portrait { position: absolute; left: 28%; top: 18%; width: 44%; height: 64%; }
     .mgn-portrait-img { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: #ffffff; }
-    .mgn-portrait-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.03); transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .mgn-portrait:hover .mgn-portrait-img img { transform: scale(1.08); }
+    .mgn-portrait-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; transform: scale(1); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .mgn-portrait:hover .mgn-portrait-img img { transform: scale(1.04); }
     .portrait-fallback {
       position: absolute; inset: 0; display: none; place-content: center; text-align: center;
       padding: 16px; background: color-mix(in oklab, var(--mgn-ink) 6%, var(--mgn-paper)); gap: 8px;
@@ -328,7 +328,6 @@
     .mgn-stat-n { font-size: clamp(22px, 2.3cqi, 34px); font-weight: 800; padding: 0.08em 0.34em; white-space: nowrap; }
     .mgn-stat-l { font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 9.5em; }
 
-    /* Precision Symmetrical 2-Column Reading Grid */
     .case-reading-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -359,7 +358,6 @@
     .retro-open { padding-top: 18px; border-top: 1px solid var(--rule); }
     .retro-open-title { font-size: 13px; font-weight: 700; color: var(--mgn-pen); margin-bottom: 10px; }
 
-    /* Right Column: A/B Simulator + Before/After */
     .ab-open { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
     .ab-open-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .ab-open-tag { font-size: 13px; font-weight: 700; color: var(--mgn-pen); }
@@ -391,7 +389,9 @@
     .ba-open-col .b-list { gap: 8px; }
     .ba-open-col .b-list li { font-size: 13px; line-height: 1.55; }
 
-    /* Full-Width Evidence Photo Row — Zero Cropping (object-fit: contain) */
+    /* =========================================================
+       EVIDENCE PHOTO ROW — ZERO ZOOM / ZERO CROP (ABSOLUTE CONTAIN)
+       ========================================================= */
     .evidence-row-section { padding-top: 4px; }
     .ev-single-row { display: grid; gap: clamp(16px, 2cqi, 26px); }
     .ev-single-row[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -399,16 +399,27 @@
 
     .ev-item { display: grid; gap: 10px; }
     .ev-media {
-      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-      border-radius: 16px; padding: 10px;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 16px;
       background: var(--media-bg);
-      display: grid; place-items: center;
       cursor: zoom-in;
-      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .ev-item:hover .ev-media { transform: translateY(-6px) scale(1.012); }
+    .ev-item:hover .ev-media { transform: translateY(-4px); }
     .ev-media img {
-      width: 100%; height: 100%; object-fit: contain; border-radius: 8px;
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      max-width: calc(100% - 24px);
+      max-height: calc(100% - 24px);
+      object-fit: contain;
+      object-position: center;
+      margin: auto;
+      border-radius: 8px;
     }
     .ev-placeholder {
       position: absolute; inset: 0; display: none; place-content: center; text-align: center;
@@ -425,16 +436,50 @@
     }
     .lightbox-backdrop[data-open="true"] { display: grid; }
     .lightbox-inner { max-width: 960px; width: 100%; display: grid; gap: 12px; justify-items: center; }
-    .lightbox-inner img { max-height: 82vh; width: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .lightbox-inner img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
     .lightbox-cap { color: #f0eee9; font-size: 14px; font-weight: 600; text-align: center; }
     .lightbox-close { position: fixed; top: 20px; right: 26px; color: #fff; font-size: 15px; font-weight: 700; }
 
-    /* Thanks */
-    .mgn-thanks { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 6cqi, 100px); align-items: center; max-width: 1440px; margin: 0 auto; min-height: calc(var(--mgn-h) - 220px); }
-    .mgn-thanks-title { font-size: clamp(54px, 7.5cqi, 128px); margin: 0; color: var(--fg); }
-    .mgn-letter { font-size: clamp(16px, 1.45cqi, 21px); line-height: 1.8; max-width: 30em; justify-self: end; color: var(--fg); }
+    /* =========================================================
+       THANKS SHEET — ORIGINAL MARGINALIA TEMPLATE DESIGN
+       (Avatar with oval above Thank you + Email & Phone below)
+       ========================================================= */
+    .mgn-thanks {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(36px, 6cqi, 100px); align-items: center; max-width: 1440px; margin: 0 auto; min-height: calc(var(--mgn-h) - 220px);
+    }
+    .mgn-avatar {
+      position: relative; width: clamp(96px, 9.5cqi, 136px); aspect-ratio: 1;
+    }
+    .mgn-avatar-circle {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #ffffff;
+      display: grid; place-items: center; font-weight: 800; font-size: 28px; color: var(--mgn-night);
+    }
+    .mgn-avatar-circle img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
+    }
+    .mgn-thanks-title { font-size: clamp(54px, 7.2cqi, 118px); margin: clamp(20px, 2.5cqi, 32px) 0 0; color: var(--fg); }
+
+    .mgn-touch { margin-top: clamp(22px, 2.6cqi, 34px); display: grid; gap: 10px; font-size: clamp(14px, 1.1cqi, 16px); }
+    .mgn-touch b { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .mgn-contact-row { display: flex; align-items: center; gap: 12px; }
+    .mgn-contact-btn {
+      position: relative; justify-self: start; font-weight: 600;
+      font-size: clamp(15px, 1.3cqi, 19px); text-align: left; color: var(--fg);
+    }
+    .mgn-contact-btn .mgn-draw { stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s cubic-bezier(0.6, 0, 0.2, 1); }
+    .mgn-contact-btn:hover .mgn-draw, .mgn-contact-btn:focus-visible .mgn-draw { stroke-dashoffset: 0; }
+    .mgn-copied {
+      position: absolute; left: 100%; top: -0.4em; margin-left: 12px;
+      font-size: 13px; font-weight: 700; color: var(--mgn-pen); white-space: nowrap;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s;
+    }
+    .mgn-copied[data-on="true"] { opacity: 1; transform: translateY(0); }
+
+    .mgn-letter { font-size: clamp(16px, 1.4cqi, 20px); line-height: 1.82; max-width: 30em; justify-self: end; color: var(--fg); }
     .mgn-letter p { margin: 0 0 1em; }
     .mgn-signature { position: relative; display: inline-block; font-size: 1.25em; font-weight: 800; color: var(--mgn-pen); margin-top: 0.4em; }
+
     .mgn-foot {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
       padding-top: clamp(36px, 5cqi, 64px); margin-top: clamp(36px, 5cqi, 64px);
@@ -547,7 +592,7 @@
       <div class="mgn-traits" data-ink id="traits-stage">
         <div class="mgn-portrait" id="portrait-box">
           <div class="mgn-portrait-img">
-            <img id="profile-photo-img" src="profile.jpg" alt="김병재 프로필 사진" />
+            <img id="profile-photo-img" alt="김병재 프로필 사진" />
             <div class="portrait-fallback" id="portrait-fallback">
               <strong>KBJ</strong>
               <span>같은 폴더에 <b>profile.jpg(또는 .png)</b>를 두거나 클릭해 선택하세요.</span>
@@ -701,17 +746,43 @@
   <!-- Dynamic Case Studies Mount Point -->
   <div id="case-studies-mount"></div>
 
-  <!-- Sheet Last: Thank You -->
+  <!-- Sheet Last: Thank You (Original Marginalia Layout: Avatar + Thank you + Email & Phone) -->
   <section class="mgn-sheet" data-tone="night" data-sheet="thanks" data-label="thank you">
     <div class="mgn-sheet-bg" data-morph="true"></div>
     <div class="mgn-grain" aria-hidden="true"></div>
     <div class="mgn-thanks">
       <div>
+        <div class="mgn-avatar" data-ink>
+          <div class="mgn-avatar-circle" id="thanks-avatar-circle">
+            <img id="thanks-photo-img" alt="김병재 프로필 사진" />
+            <span id="thanks-avatar-fallback" style="display:none;">KBJ</span>
+          </div>
+          <span class="mgn-mark-host" data-mark="oval" data-seed="80" data-padx="9" data-pady="9"></span>
+        </div>
+
         <div class="mgn-hd">
           <h2 class="mgn-display mgn-thanks-title" data-split="Thank you">Thank you</h2>
           <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
             <path class="mgn-morph mgn-draw" pathLength="1" data-seed="16"></path>
           </svg>
+        </div>
+
+        <div class="mgn-touch">
+          <b>Get in touch</b>
+          <div class="mgn-contact-row">
+            <button class="mgn-contact-btn" data-copy="happy695858@gmail.com" aria-label="이메일 happy695858@gmail.com 복사하기">
+              happy695858@gmail.com
+              <span class="mgn-mark-host" data-mark="under" data-seed="81" data-padx="1" data-pady="6"></span>
+              <span class="mgn-copied" data-on="false" aria-live="polite">copied!</span>
+            </button>
+          </div>
+          <div class="mgn-contact-row">
+            <button class="mgn-contact-btn" data-copy="010-9914-0897" aria-label="전화번호 010-9914-0897 복사하기">
+              010-9914-0897
+              <span class="mgn-mark-host" data-mark="under" data-seed="83" data-padx="1" data-pady="6"></span>
+              <span class="mgn-copied" data-on="false" aria-live="polite">copied!</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -895,32 +966,53 @@
 
   const STORAGE_PHOTO_KEY = "kbj_portfolio_profile_photo_v1";
   const profileImg = document.getElementById("profile-photo-img");
+  const thanksImg = document.getElementById("thanks-photo-img");
+  const thanksFallback = document.getElementById("thanks-avatar-fallback");
   const fallbackBox = document.getElementById("portrait-fallback");
   const fileInput = document.getElementById("photo-file-input");
 
-  // Profile image checks root first then images/
-  (function initProfilePhoto() {
+  function syncProfilePhotos(url) {
+    profileImg.src = url;
+    profileImg.style.display = "block";
+    fallbackBox.style.display = "none";
+    thanksImg.src = url;
+    thanksImg.style.display = "block";
+    thanksFallback.style.display = "none";
+  }
+
+  (function initProfilePhotos() {
     const stored = localStorage.getItem(STORAGE_PHOTO_KEY);
-    if (stored) { profileImg.src = stored; return; }
-    const candidates = ["profile.jpg", "profile.png", "profile.jpeg", "images/profile.jpg", "images/profile.png"];
+    if (stored) { syncProfilePhotos(stored); return; }
+    const candidates = ["profile.jpg", "profile.png", "profile.jpeg", "images/profile.jpg", "images/profile.png", "images/profile.jpeg"];
     let idx = 0;
-    profileImg.addEventListener("error", () => {
+    const tryNext = () => {
       if (localStorage.getItem(STORAGE_PHOTO_KEY)) return;
       idx++;
-      if (idx < candidates.length) profileImg.src = candidates[idx];
-      else { profileImg.style.display = "none"; fallbackBox.style.display = "grid"; }
+      if (idx < candidates.length) {
+        profileImg.src = candidates[idx];
+        thanksImg.src = candidates[idx];
+      } else {
+        profileImg.style.display = "none";
+        fallbackBox.style.display = "grid";
+        thanksImg.style.display = "none";
+        thanksFallback.style.display = "block";
+      }
+    };
+    profileImg.addEventListener("error", tryNext);
+    thanksImg.addEventListener("error", () => {
+      if (idx >= candidates.length - 1) {
+        thanksImg.style.display = "none";
+        thanksFallback.style.display = "block";
+      }
     });
     profileImg.src = candidates[0];
+    thanksImg.src = candidates[0];
   })();
 
   fileInput.addEventListener("change", (e) => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
-    compressAndSaveImage(f, STORAGE_PHOTO_KEY, (url) => {
-      profileImg.src = url;
-      profileImg.style.display = "block";
-      fallbackBox.style.display = "none";
-    });
+    compressAndSaveImage(f, STORAGE_PHOTO_KEY, (url) => syncProfilePhotos(url));
   });
 
   /* =========================================================
@@ -1482,6 +1574,25 @@
     });
   }
   renderFailureLog();
+
+  // Contact copy buttons (Email & Phone in Thank You)
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    let t = 0;
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.copy;
+      const badge = btn.querySelector(".mgn-copied");
+      const show = () => {
+        badge.setAttribute("data-on", "true");
+        clearTimeout(t);
+        t = setTimeout(() => badge.setAttribute("data-on", "false"), 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(val).then(show, show);
+      } else {
+        show();
+      }
+    });
+  });
 
   function applySplitHeadings(scope = document) {
     scope.querySelectorAll("[data-split]").forEach((el) => {
