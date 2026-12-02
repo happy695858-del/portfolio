@@ -41,7 +41,7 @@
     }
     h1, h2, h3, h4 { text-wrap: balance; }
     p, li, span, div { text-wrap: pretty; }
-    img { max-width: 100%; display: block; }
+    img, video { max-width: 100%; display: block; }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
     a { color: inherit; text-decoration: none; }
     :focus-visible { outline: 2px dashed var(--mgn-pen); outline-offset: 4px; border-radius: 6px; }
@@ -231,19 +231,41 @@
     .open-kpi strong { display: block; font-size: clamp(18px, 1.7cqi, 24px); font-weight: 800; letter-spacing: -0.03em; color: var(--mgn-pen); }
     .open-kpi span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
 
-    /* Background & Balanced Pentagon Radar (1:1 Split & Scaled Radar to Match Height) */
+    /* Background & Balanced Competency Proof List (Option 4) */
     .mgn-edu {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(36px, 6cqi, 100px); max-width: 1440px; margin: 0 auto; align-items: start;
+      gap: clamp(36px, 6cqi, 100px); max-width: 1440px; margin: 0 auto; align-items: stretch;
     }
     .mgn-edu .mgn-h2 { font-size: clamp(40px, 5.2cqi, 78px); }
-    .mgn-edu-list { list-style: none; padding: 0; margin: clamp(28px, 3.2cqi, 42px) 0 0; display: grid; gap: clamp(20px, 2.2cqi, 28px); }
+    .mgn-edu-list { list-style: none; padding: 0; margin: clamp(26px, 3cqi, 40px) 0 0; display: grid; gap: clamp(18px, 2cqi, 26px); }
     .mgn-edu-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; }
     .mgn-edu-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mgn-pen); transform: translateY(-2px); }
     .mgn-edu-t { font-weight: 700; font-size: clamp(15px, 1.2cqi, 18px); line-height: 1.5; }
     .mgn-edu-s { font-size: clamp(13px, 1cqi, 14.5px); color: var(--muted); margin-top: 5px; line-height: 1.55; }
-    .radar-open-block { display: flex; flex-direction: column; }
-    .radar-wrap { width: 100%; max-width: 500px; margin: clamp(14px, 1.8cqi, 24px) auto 0; }
+
+    .comp-block {
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .comp-proof-list {
+      margin-top: clamp(22px, 2.6cqi, 34px);
+      display: grid;
+    }
+    .comp-proof-row {
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      gap: 4px;
+    }
+    .comp-proof-row:last-child { border-bottom: 1px solid var(--rule); }
+    .comp-proof-top {
+      display: grid;
+      grid-template-columns: 6.2em minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+    .comp-proof-top b { font-weight: 700; font-size: clamp(14.5px, 1.15cqi, 16.5px); color: var(--fg); }
+    .comp-proof-top svg { width: 100%; height: 16px; overflow: visible; }
+    .comp-proof-sub { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 0; }
 
     /* Toolkit & Failure Log */
     .mgn-skills { max-width: 1440px; margin: 0 auto; }
@@ -313,7 +335,7 @@
     }
     .apple-folder-icon svg { width: 100%; height: 100%; }
 
-    /* Case Studies — Folder Icon Matched 1:1 to Title Font Size */
+    /* Case Studies */
     .case-shell { max-width: 1380px; margin: 0 auto; display: grid; gap: clamp(32px, 4cqi, 52px); }
 
     .case-top-header {
@@ -406,7 +428,7 @@
     .ba-open-col .b-list { gap: 8px; }
     .ba-open-col .b-list li { font-size: 13px; line-height: 1.55; }
 
-    /* Full-Width Evidence Photo Row */
+    /* Full-Width Evidence Photo & Video Row */
     .evidence-row-section { padding-top: 4px; }
     .ev-single-row { display: grid; gap: clamp(16px, 2cqi, 26px); }
     .ev-single-row[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -415,16 +437,18 @@
     .ev-item { display: grid; gap: 10px; }
     .ev-media {
       position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
-      border-radius: 16px; background: var(--media-bg); cursor: zoom-in;
+      border-radius: 16px; background: var(--media-bg);
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .ev-item:hover .ev-media { transform: translateY(-4px); }
-    .ev-media img {
+    .ev-media[data-kind="image"] { cursor: zoom-in; }
+    .ev-item:hover .ev-media[data-kind="image"] { transform: translateY(-4px); }
+    .ev-media img, .ev-media video {
       position: absolute; inset: 12px;
       width: calc(100% - 24px); height: calc(100% - 24px);
       max-width: calc(100% - 24px); max-height: calc(100% - 24px);
       object-fit: contain; object-position: center; margin: auto; border-radius: 8px;
     }
+    .ev-media video { background: transparent; }
     .ev-placeholder {
       position: absolute; inset: 0; display: none; place-content: center; text-align: center;
       padding: 16px; gap: 6px; cursor: pointer;
@@ -505,6 +529,7 @@
       .mgn-card { width: 32cqi; }
       .mgn-card-tag { display: none; }
       .strategy-open-row { grid-template-columns: 1fr; gap: 3px; }
+      .comp-proof-top { grid-template-columns: 5.5em minmax(0, 1fr); gap: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .mgn-deal { height: auto; }
@@ -536,7 +561,7 @@
     <nav class="mgn-index" id="toc-overlay" data-open="false" aria-hidden="true" aria-label="목차">
       <button class="mgn-index-close" id="toc-close-btn">close ×</button>
       <ol id="toc-list"></ol>
-      <div class="mgn-index-foot">Selected Work — 김병재 (2026.11)</div>
+      <div class="mgn-index-foot">Selected Work — 김병재</div>
     </nav>
   </div>
 
@@ -629,7 +654,7 @@
     </div>
   </section>
 
-  <!-- Sheet 3: Background & Balanced Pentagon Radar -->
+  <!-- Sheet 3: Background & Option 4 Balanced Competency Proof List -->
   <section class="mgn-sheet" data-tone="paper" data-sheet="education" data-label="background">
     <div class="mgn-grain" aria-hidden="true"></div>
     <div class="mgn-edu">
@@ -670,17 +695,20 @@
         </ul>
       </div>
 
-      <div class="radar-open-block" data-ink>
-        <div class="mgn-hd">
-          <h2 class="mgn-display mgn-h2" data-split="역량 분포">역량 분포</h2>
-          <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
-            <path class="mgn-morph mgn-draw" pathLength="1" data-seed="17"></path>
-          </svg>
+      <div class="comp-block" data-ink>
+        <div>
+          <div class="mgn-hd">
+            <h2 class="mgn-display mgn-h2" data-split="역량 분포">역량 분포</h2>
+            <svg class="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
+              <path class="mgn-morph mgn-draw" pathLength="1" data-seed="17"></path>
+            </svg>
+          </div>
+          <p class="mgn-p mgn-muted" style="font-size:14px; margin-top:16px;">
+            프로젝트 전반에서 균형 있게 검증된 5대 핵심 역량과 대표 근거입니다.
+          </p>
         </div>
-        <p class="mgn-p mgn-muted" style="font-size:14px; margin-top:16px;">
-          프로젝트 전반에서 검증된 5대 핵심 마케팅 역량의 균형입니다.
-        </p>
-        <div class="radar-wrap" id="pentagon-radar-host"></div>
+
+        <div class="comp-proof-list" id="competency-list-host"></div>
       </div>
     </div>
   </section>
@@ -748,7 +776,7 @@
   <!-- Dynamic Case Studies Mount Point -->
   <div id="case-studies-mount"></div>
 
-  <!-- Sheet Last: Thank You (Footer without 'Marketing Portfolio 2026.11') -->
+  <!-- Sheet Last: Thank You -->
   <section class="mgn-sheet" data-tone="night" data-sheet="thanks" data-label="thank you">
     <div class="mgn-sheet-bg" data-morph="true"></div>
     <div class="mgn-grain" aria-hidden="true"></div>
@@ -920,7 +948,7 @@
   }
 
   /* =========================================================
-     2. SMART MULTI-EXTENSION IMAGE LOADER & STORAGE
+     2. SMART MULTI-EXTENSION IMAGE & VIDEO LOADERS
      ========================================================= */
   function compressAndSaveImage(file, storageKey, onReady) {
     const reader = new FileReader();
@@ -940,7 +968,7 @@
     reader.readAsDataURL(file);
   }
 
-  function loadWithExtensions(imgEl, baseName, storageKey, onAllFail) {
+  function loadImageWithExtensions(imgEl, baseName, storageKey, onAllFail) {
     const stored = localStorage.getItem(storageKey);
     if (stored) {
       imgEl.src = stored;
@@ -961,6 +989,26 @@
     imgEl.src = candidates[0];
   }
 
+  function loadVideoWithExtensions(videoEl, baseName, onAllFail) {
+    const candidates = [
+      `images/${baseName}.mp4`, `images/${baseName}.mov`, `images/${baseName}.webm`, `images/${baseName}.m4v`,
+      `${baseName}.mp4`, `${baseName}.mov`, `${baseName}.webm`, `${baseName}.m4v`
+    ];
+    let idx = 0;
+    videoEl.dataset.userLoaded = "";
+    videoEl.addEventListener("error", () => {
+      if (videoEl.dataset.userLoaded === "true") return;
+      idx++;
+      if (idx < candidates.length) {
+        videoEl.src = candidates[idx];
+      } else {
+        videoEl.style.display = "none";
+        onAllFail();
+      }
+    });
+    videoEl.src = candidates[0];
+  }
+
   const STORAGE_PHOTO_KEY = "kbj_portfolio_profile_photo_v1";
   const profileImg = document.getElementById("profile-photo-img");
   const thanksImg = document.getElementById("thanks-photo-img");
@@ -969,12 +1017,8 @@
   const fileInput = document.getElementById("photo-file-input");
 
   function syncProfilePhotos(url) {
-    profileImg.src = url;
-    profileImg.style.display = "block";
-    fallbackBox.style.display = "none";
-    thanksImg.src = url;
-    thanksImg.style.display = "block";
-    thanksFallback.style.display = "none";
+    profileImg.src = url; profileImg.style.display = "block"; fallbackBox.style.display = "none";
+    thanksImg.src = url; thanksImg.style.display = "block"; thanksFallback.style.display = "none";
   }
 
   (function initProfilePhotos() {
@@ -1125,12 +1169,13 @@
     { text: "유연한 피벗", at: [408, 464], a: [382, 442], b: [352, 410], bend: -0.22 }
   ];
 
-  const RADAR_DATA = [
-    { label: "문제 해결", value: 0.88 },
-    { label: "실행력", value: 0.84 },
-    { label: "성과 창출", value: 0.80 },
-    { label: "데이터 분석", value: 0.80 },
-    { label: "기획력", value: 0.82 }
+  // Option 4: Balanced competency distribution (86% ~ 94%) + 1-line quantitative proof
+  const COMPETENCY_LIST = [
+    { name: "문제 해결", value: 0.94, proof: "CTR 0~1% 병목 포착, 썸네일 교체 24h 만에 조회수 +79.3% 반등" },
+    { name: "실행력", value: 0.90, proof: "실사용 릴스·체험 부스·페르소나 공구로 5주 매출 KPI 143% 달성" },
+    { name: "성과 창출", value: 0.89, proof: "유튜브 KPI 271%(43,364회) · 성장 리포트 연간권 구매 동기 72.3%" },
+    { name: "데이터 분석", value: 0.87, proof: "시청 유지율 이탈 진단으로 ‘스별’ 노출 258.8배 · 조회수 194만+ 견인" },
+    { name: "기획력", value: 0.86, proof: "EPL 골든벨 탈락 없는 3단계 몰입 설계 · GBT학부 캡스톤 특별상 수상" }
   ];
 
   const TOOLS = [
@@ -1204,8 +1249,9 @@
         insight: "지속시간 +32.3%(31→41초), 평균 조회율 87.38%(+19.10%p) 상승과 함께 총 조회수가 31,118회에서 194만 회+(62.4배)로 도약했습니다."
       },
       photos: [
-        { id: "sbyeol_sub", base: "sbyeol-sub", caption: "유튜브 숏폼 채널 ‘스별’ 구독자 562명" },
-        { id: "sbyeol_views", base: "sbyeol-views", caption: "유튜브 숏폼 채널 ‘스별’ 조회수 197.3만 추이" }
+        { id: "sbyeol_sub", type: "image", base: "sbyeol-sub", caption: "유튜브 숏폼 채널 ‘스별’ 구독자 562명" },
+        { id: "sbyeol_views", type: "image", base: "sbyeol-views", caption: "유튜브 숏폼 채널 ‘스별’ 조회수 197.3만 추이" },
+        { id: "sbyeol_hits", type: "image", base: "sbyeol-hits", caption: "‘스별’ 대표작" }
       ],
       teardown: {
         pins: [
@@ -1245,9 +1291,9 @@
         insight: "교체 24시간 만에 +4,125회 순증(최종 11,507회)을 달성했고, 대표작 ‘남친 반응 비교’는 현재 약 26만 회 조회수를 기록 중입니다."
       },
       photos: [
-        { id: "kat44_exp", base: "kat44-exposure", caption: "유튜브 조회수 11,507 추이" },
-        { id: "kat44_reb", base: "kat44-rebranding", caption: "이십세기 채널 리브랜딩 썸네일" },
-        { id: "kat44_kpi", base: "kat44-kpi", caption: "44기 KPI 달성표 (271%)" }
+        { id: "kat44_exp", type: "image", base: "kat44-exposure", caption: "유튜브 조회수 11,507 추이" },
+        { id: "kat44_reb", type: "image", base: "kat44-rebranding", caption: "이십세기 채널 리브랜딩 썸네일" },
+        { id: "kat44_kpi", type: "image", base: "kat44-kpi", caption: "44기 KPI 달성표 (271%)" }
       ],
       teardown: {
         pins: [
@@ -1287,9 +1333,9 @@
         insight: "비교 시연과 타깃별 옵션 매칭(핸드·휴대·롱핸드)이 결제를 유도해 내부 체험 부스 영업 목표 대비 268%(848,100원)를 달성했습니다."
       },
       photos: [
-        { id: "kat46_reels", base: "kat46-reels", caption: "실사용 후기 바이럴 릴스" },
-        { id: "kat46_prod", base: "kat46-product", caption: "1만 회 재사용 돌돌이 제품" },
-        { id: "kat46_kpi", base: "kat46-kpi", caption: "5주 누적 매출 1,536,500원 차트" }
+        { id: "kat46_reels", type: "video", base: "kat46-reels", caption: "실사용 후기 바이럴 릴스" },
+        { id: "kat46_prod", type: "image", base: "kat46-product", caption: "1만 회 재사용 돌돌이 제품" },
+        { id: "kat46_kpi", type: "image", base: "kat46-kpi", caption: "5주 누적 매출 1,536,500원 차트" }
       ],
       teardown: {
         pins: [
@@ -1329,9 +1375,9 @@
         insight: "오답 탈락제를 폐지해 마지막 문제까지 순위 역전 기회를 열고, 하위권 참가자도 럭키드로우로 끝까지 머물게 했습니다."
       },
       photos: [
-        { id: "epl_main", base: "epl-main", caption: "EPL 골든벨 본선 현장" },
-        { id: "epl_mc", base: "epl-mc", caption: "사전 게임 (MC를 이겨라)" },
-        { id: "epl_lucky", base: "epl-lucky", caption: "피날레 (행운의 럭키드로우)" }
+        { id: "epl_main", type: "image", base: "epl-main", caption: "EPL 골든벨 본선 현장" },
+        { id: "epl_mc", type: "image", base: "epl-mc", caption: "사전 게임 (MC를 이겨라)" },
+        { id: "epl_lucky", type: "image", base: "epl-lucky", caption: "피날레 (행운의 럭키드로우)" }
       ],
       teardown: {
         pins: [
@@ -1371,8 +1417,8 @@
         insight: "만 3–10세 부모의 성장 기록 니즈(시장 28.6%)를 공략해 전환 비용을 설계했고, 설문 내 보안 우려(44.7%)도 HTTPS 암호화로 즉시 보완했습니다."
       },
       photos: [
-        { id: "growth_app", base: "growth-app", caption: "프로토타입 · 키 성장·방문 기록" },
-        { id: "growth_award", base: "growth-award", caption: "GBT학부 캡스톤 디자인 특별상" }
+        { id: "growth_app", type: "video", base: "growth-app", caption: "프로토타입 · 우리 아이 성장 리포트" },
+        { id: "growth_award", type: "image", base: "growth-award", caption: "GBT학부 캡스톤 디자인 특별상" }
       ],
       teardown: {
         pins: [
@@ -1396,54 +1442,22 @@
   ];
 
   /* =========================================================
-     4. PENTAGON RADAR (SCALED FOR LEFT/RIGHT VISUAL BALANCE) & LIGHTBOX
+     4. OPTION 4: COMPETENCY PROOF LIST (BALANCED PEN STROKES) & LIGHTBOX
      ========================================================= */
-  function renderPentagonRadar(hostId, data) {
+  function renderCompetencyList(hostId, data) {
     const host = document.getElementById(hostId);
     if (!host) return;
-    const cx = 190, cy = 176, R = 114, n = data.length;
-    const pt = (idx, radius) => {
-      const a = -Math.PI / 2 + (2 * Math.PI * idx) / n;
-      return [cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, a];
-    };
-
-    let gridPolys = "";
-    [0.25, 0.5, 0.75, 1].forEach((lvl) => {
-      const pts = data.map((_, i) => pt(i, R * lvl).slice(0, 2).map(r1).join(",")).join(" ");
-      gridPolys += `<polygon points="${pts}" fill="none" stroke="var(--rule)" stroke-width="1" />`;
-    });
-
-    let spokes = "";
-    data.forEach((_, i) => {
-      const [x, y] = pt(i, R);
-      spokes += `<line x1="${cx}" y1="${cy}" x2="${r1(x)}" y2="${r1(y)}" stroke="var(--rule)" stroke-width="1" />`;
-    });
-
-    const dataPts = data.map((d, i) => pt(i, R * d.value));
-    const polyStr = dataPts.map((p) => p.slice(0, 2).map(r1).join(",")).join(" ");
-
-    let dots = "";
-    dataPts.forEach(([x, y]) => {
-      dots += `<circle cx="${r1(x)}" cy="${r1(y)}" r="5" fill="var(--mgn-pen)" stroke="var(--mgn-paper)" stroke-width="1.5" />`;
-    });
-
-    let labels = "";
-    data.forEach((d, i) => {
-      const [lx, ly, ang] = pt(i, R + 24);
-      const cos = Math.cos(ang), sin = Math.sin(ang);
-      const anchor = Math.abs(cos) < 0.18 ? "middle" : cos > 0 ? "start" : "end";
-      const baseY = sin < -0.5 ? ly - 6 : sin > 0.5 ? ly + 14 : ly + 4;
-      labels += `<text x="${r1(lx)}" y="${r1(baseY)}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--fg)">${d.label}</text>`;
-    });
-
-    host.innerHTML = `
-      <svg viewBox="0 0 380 340" role="img" aria-label="5대 마케팅 역량 균형 오각형 레이더 그래프" style="width:100%;height:auto;overflow:visible;">
-        ${gridPolys}
-        ${spokes}
-        <polygon points="${polyStr}" fill="rgba(224, 97, 58, 0.16)" stroke="var(--mgn-pen)" stroke-width="2.4" stroke-linejoin="round" />
-        ${dots}
-        ${labels}
-      </svg>`;
+    host.innerHTML = data.map((c, i) => `
+      <div class="comp-proof-row">
+        <div class="comp-proof-top">
+          <b>${c.name}</b>
+          <svg viewBox="0 0 220 16" preserveAspectRatio="none" role="img" aria-label="${c.name}">
+            <path d="M2 8.5H218" style="stroke:var(--rule);stroke-width:1.2;fill:none;" />
+            <path class="mgn-draw" pathLength="1" d="${handLine(2, 2 + 216 * c.value, 8.5, 40 + i)}" style="stroke:var(--mgn-pen);stroke-width:2.6;fill:none;stroke-linecap:round;" />
+          </svg>
+        </div>
+        <div class="comp-proof-sub">${c.proof}</div>
+      </div>`).join("");
   }
 
   const lightbox = document.getElementById("lightbox-modal");
@@ -1507,7 +1521,7 @@
   traitSvg += `</svg>`;
   traitsLayer.innerHTML = traitSvg + traitLabels;
 
-  renderPentagonRadar("pentagon-radar-host", RADAR_DATA);
+  renderCompetencyList("competency-list-host", COMPETENCY_LIST);
 
   (function renderBookStack() {
     const R = rand(5), bh = 30, base = BOOKS.length * bh + 64;
@@ -1780,25 +1794,31 @@
 
             <div class="evidence-row-section">
               <div class="ev-single-row" data-cols="${p.photos.length}">
-                ${p.photos.map((ph) => `
-                  <div class="ev-item" data-ev-id="${ph.id}" data-ev-base="${ph.base}" data-ev-cap="${ph.caption}">
-                    <div class="ev-media">
-                      <img alt="${ph.caption}" />
-                      <label class="ev-placeholder">
-                        <span>images/${ph.base}.png (또는 .jpg)</span>
-                        <b>+ 사진 첨부</b>
-                        <input type="file" accept="image/*" style="display:none;" />
-                      </label>
-                    </div>
-                    <div class="ev-cap">${ph.caption}</div>
-                  </div>`).join("")}
+                ${p.photos.map((ph) => {
+                  const isVid = ph.type === "video";
+                  return `
+                    <div class="ev-item" data-ev-id="${ph.id}" data-ev-type="${ph.type}" data-ev-base="${ph.base}" data-ev-cap="${ph.caption}">
+                      <div class="ev-media" data-kind="${ph.type}">
+                        ${isVid
+                          ? `<video controls playsinline preload="metadata" aria-label="${ph.caption}"></video>`
+                          : `<img alt="${ph.caption}" />`
+                        }
+                        <label class="ev-placeholder">
+                          <span>images/${ph.base}.${isVid ? "mp4 (또는 .mov)" : "png (또는 .jpg)"}</span>
+                          <b>+ ${isVid ? "동영상" : "사진"} 첨부</b>
+                          <input type="file" accept="${isVid ? "video/*" : "image/*"}" style="display:none;" />
+                        </label>
+                      </div>
+                      <div class="ev-cap">${ph.caption}</div>
+                    </div>`;
+                }).join("")}
               </div>
             </div>
           </div>
         </section>`;
     }).join("");
 
-    hydrateEvidencePhotos();
+    hydrateEvidenceMedia();
     bindCaseStudyInteractions();
     applySplitHeadings(document);
     hydratePenMarks(document);
@@ -1806,29 +1826,48 @@
     initAnimations();
   }
 
-  function hydrateEvidencePhotos() {
+  function hydrateEvidenceMedia() {
     document.querySelectorAll(".ev-item").forEach((slot) => {
-      const id = slot.dataset.evId, base = slot.dataset.evBase, cap = slot.dataset.evCap;
-      const storageKey = "kbj_ev_" + id;
-      const img = slot.querySelector("img"), ph = slot.querySelector(".ev-placeholder"), input = ph.querySelector("input");
+      const id = slot.dataset.evId;
+      const kind = slot.dataset.evType || "image";
+      const base = slot.dataset.evBase;
+      const cap = slot.dataset.evCap;
+      const ph = slot.querySelector(".ev-placeholder");
+      const input = ph.querySelector("input");
       const box = slot.querySelector(".ev-media");
 
-      loadWithExtensions(img, base, storageKey, () => {
-        ph.style.display = "grid";
-      });
-
-      box.addEventListener("click", (e) => {
-        if (img.style.display !== "none" && img.complete && img.naturalWidth > 0 && !e.target.closest(".ev-placeholder")) {
-          openLightbox(img.src, cap);
-        }
-      });
-      input.addEventListener("change", (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        compressAndSaveImage(f, storageKey, (url) => {
-          img.src = url; img.style.display = "block"; ph.style.display = "none";
+      if (kind === "video") {
+        const vid = slot.querySelector("video");
+        loadVideoWithExtensions(vid, base, () => {
+          ph.style.display = "grid";
         });
-      });
+        input.addEventListener("change", (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          vid.dataset.userLoaded = "true";
+          vid.src = URL.createObjectURL(f);
+          vid.style.display = "block";
+          ph.style.display = "none";
+        });
+      } else {
+        const storageKey = "kbj_ev_" + id;
+        const img = slot.querySelector("img");
+        loadImageWithExtensions(img, base, storageKey, () => {
+          ph.style.display = "grid";
+        });
+        box.addEventListener("click", (e) => {
+          if (img.style.display !== "none" && img.complete && img.naturalWidth > 0 && !e.target.closest(".ev-placeholder")) {
+            openLightbox(img.src, cap);
+          }
+        });
+        input.addEventListener("change", (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          compressAndSaveImage(f, storageKey, (url) => {
+            img.src = url; img.style.display = "block"; ph.style.display = "none";
+          });
+        });
+      }
     });
   }
 
