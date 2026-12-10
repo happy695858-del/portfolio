@@ -57,7 +57,8 @@
     .b-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .b-list li {
       position: relative; padding-left: 15px;
-      font-size: clamp(13.5px, 1.02cqi, 15px); line-height: 1.68; color: var(--fg);
+      font-size: clamp(13.5px, 1.02cqi, 15px); line-height: 1.72; color: var(--fg);
+      word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty;
     }
     .b-list li::before {
       content: ""; position: absolute; left: 0; top: 0.65em;
@@ -428,6 +429,39 @@
     .ba-open-col .b-list { gap: 8px; }
     .ba-open-col .b-list li { font-size: 13px; line-height: 1.55; }
 
+    /* Unified 2-Column Sub-Track inside Case Studies */
+    .case-sub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(24px, 5.2cqi, 78px);
+      padding-top: clamp(24px, 3cqi, 34px);
+      border-top: 1px solid var(--rule);
+      align-items: start;
+    }
+    .case-sub-head {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .case-sub-title {
+      margin: 0;
+      font-size: clamp(22px, 2.3cqi, 32px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      text-wrap: balance;
+    }
+    .case-sub-outcome {
+      margin-top: 2px;
+      font-size: clamp(14px, 1.15cqi, 16px);
+      line-height: 1.55;
+      color: var(--mgn-pen);
+      font-weight: 700;
+    }
+    .case-sub-body .b-list {
+      gap: 12px;
+    }
+
     /* Full-Width Evidence Photo & Video Row */
     .evidence-row-section { padding-top: 4px; }
     .ev-single-row { display: grid; gap: clamp(16px, 2cqi, 26px); }
@@ -510,7 +544,7 @@
     .mgn-foot button { font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--mgn-pen); display: flex; align-items: center; gap: 6px; }
 
     @container (max-width: 880px) {
-      .mgn-two, .mgn-edu, .mgn-skills-top, .mgn-skills-low, .case-reading-grid, .mgn-thanks { grid-template-columns: minmax(0, 1fr); }
+      .mgn-two, .mgn-edu, .mgn-skills-top, .mgn-skills-low, .case-reading-grid, .case-sub-grid, .mgn-thanks { grid-template-columns: minmax(0, 1fr); }
       .mgn-books { justify-self: start; width: min(80%, 320px); }
       .mgn-letter { justify-self: start; }
       .open-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -689,7 +723,7 @@
               <div class="mgn-edu-t">
                 <span class="mgn-mk">스포츠 마케팅 동아리 TRIZE’S<span class="mgn-mark-host" data-mark="oval" data-seed="33" data-padx="14" data-pady="9"></span></span> 부회장 · 홍보팀장
               </div>
-              <div class="mgn-edu-s">유튜브 숏폼 채널 ‘스별’ 기획·운영(누적 조회수 197.3만·구독자 562명) / EPL 골든벨 총괄 / 후원사 촬영 리드 (2025.03 – 현재)</div>
+              <div class="mgn-edu-s">유튜브 숏폼 채널 ‘스별’(‘스포츠 별별 이야기’) 기획·운영(누적 조회수 197.3만·구독자 562명·‘마구마구’/틱톡 예능 광고 10.4만 회) / EPL 골든벨 기획·홍보 및 기업 후원 제안·브랜드별 촬영 리드</div>
             </div>
           </li>
         </ul>
@@ -1121,10 +1155,10 @@
     all: {
       note: "핵심 마케팅 프로젝트 5선의 조회수·매출·리텐션 성과를 순서대로 정리했습니다.",
       bioBullets: [
-        "<b>숏폼 조회수 성장:</b> 시청 유지율 진단으로 유튜브 숏폼 채널 ‘스별’ [총 197만 회+]·*노출 258.8배* 달성",
+        "<b>숏폼 조회수 성장 &amp; 광고 협업:</b> 시청 유지율 진단으로 유튜브 숏폼 채널 ‘스별’ [총 197만 회+]·*노출 258.8배* 달성 및 광고 영상 *10.4만 회* 기록",
         "<b>리브랜딩 &amp; CTR:</b> ‘이십춘기’ 리브랜딩으로 유튜브 *43,364회(271%)*·총 *58,350회* 기록",
         "<b>전환 &amp; 매출 실행:</b> 실사용 릴스·비교 부스·공구로 [5주 1,536,500원] (KPI 143%) 달성",
-        "<b>참여 설계 &amp; 리텐션:</b> *EPL 골든벨* 3단계 몰입 및 [성장 리포트] 캡스톤 특별상 수상"
+        "<b>참여 설계 &amp; 후원·리텐션:</b> *EPL 골든벨* 3단계 몰입·기업 후원 콘텐츠 리드 및 [성장 리포트] 캡스톤 특별상 수상"
       ],
       order: ["sbyeol", "kat44", "kat46", "epl-goldenbell", "growth-report"]
     },
@@ -1132,28 +1166,28 @@
       note: "퍼포먼스·데이터 포지션 기준으로 CTR 개선(+79.3%)과 197만+ 조회수 성장 사례를 최상단에 배치했습니다.",
       bioBullets: [
         "<b>유입 병목 개선:</b> CTR 0~1% 구간 포착 후 썸네일 교체로 [24h +79.3%] (9,325회) 반등",
-        "<b>조회수 스케일업:</b> 이탈 직전 후킹 재배치로 유튜브 숏폼 채널 ‘스별’ 평균 *31,300회(14배+)*·총 *197만 회+*",
+        "<b>조회수 스케일업:</b> 이탈 직전 후킹 재배치로 유튜브 숏폼 채널 ‘스별’ 평균 *31,300회(14배+)*·총 *197만 회+* 및 광고 협업 *10.4만 회*",
         "<b>정량 설문 검증:</b> 20대 설문(n=30)과 부모 검증(n=47) 기반의 *데이터 의사결정*",
         "<b>리텐션 설계:</b> 전환 비용 기반 [성장 리포트]로 연간권 구매 동기 *72.3%* 확보"
       ],
       order: ["kat44", "sbyeol", "growth-report", "kat46", "epl-goldenbell"]
     },
     brand: {
-      note: "콘텐츠·브랜딩 포지션 기준으로 ‘이십춘기’ 리브랜딩(총 58,350회)과 숏폼 팬덤 구축 사례를 먼저 보여드립니다.",
+      note: "콘텐츠·브랜딩 포지션 기준으로 ‘이십춘기’ 리브랜딩(총 58,350회)과 숏폼 팬덤·광고 협업·기업 후원 콘텐츠 사례를 먼저 보여드립니다.",
       bioBullets: [
         "<b>채널 리브랜딩:</b> 설문(97% 공감) 기반 [‘이십춘기’] 재정의로 *유튜브 KPI 271%* 달성",
         "<b>검색 SEO 히트작:</b> 타깃 검색 키워드 배치로 단일 영상 *약 26만 회* 조회수 기록",
-        "<b>숏폼 팬덤 구축:</b> 유튜브 숏폼 채널 ‘스별’ 스토리텔링 최적화로 *197만 회+*·구독자 +534명 확보",
-        "<b>현장 몰입 브랜딩:</b> ‘EPL 골든벨’ *3단계 몰입* 설계로 중도 이탈 제로 구현"
+        "<b>숏폼 팬덤 &amp; 광고 협업:</b> 유튜브 채널 ‘스별’ *197만 회+*·구독자 +534명 확보 및 ‘마구마구’·틱톡 광고(*10.4만 회*) 제작",
+        "<b>현장 몰입 &amp; 기업 후원:</b> ‘EPL 골든벨’ *3단계 몰입* 설계 및 기업 후원 제안·브랜드별 홍보 콘텐츠 리드"
       ],
       order: ["kat44", "sbyeol", "epl-goldenbell", "growth-report", "kat46"]
     },
     growth: {
-      note: "그로스·이벤트·MD 포지션 기준으로 성장 리포트 리텐션, 매출 143%, 3단계 이벤트 설계를 앞에 배치했습니다.",
+      note: "그로스·이벤트·MD 포지션 기준으로 성장 리포트 리텐션, 매출 143%, 3단계 이벤트 및 후원 협업 설계를 앞에 배치했습니다.",
       bioBullets: [
         "<b>리텐션 루프:</b> 단일 QR 연동 키 성장 리포트로 [구매 동기 72.3%]·캡스톤 특별상",
         "<b>풀퍼널 영업MD:</b> 릴스·체험 부스·페르소나 공구로 *5주 매출 143%* (1,536,500원)",
-        "<b>이탈 제로 이벤트:</b> 오답 탈락제 폐지 및 *누적 점수제·럭키드로우*로 끝까지 몰입 유도",
+        "<b>이탈 제로 이벤트 &amp; 후원:</b> 오답 탈락제 폐지·*누적 점수제·럭키드로우* 설계 및 기업 후원 제안·브랜드 콘텐츠 협업",
         "<b>프로세스 고도화:</b> 판매 종료 후 CS 병목을 복기해 *사전 CS 매뉴얼* 도출"
       ],
       order: ["growth-report", "kat46", "epl-goldenbell", "sbyeol", "kat44"]
@@ -1181,7 +1215,7 @@
   const TOOLS = [
     { name: "YT Studio", mark: "YT Studio", bg: "#c4302b", fg: "#ffffff", note: "YT Studio — 시간당 노출 3,532회 대비 CTR 0~1% 병목 포착, 24h 만에 조회수 9,325회(+79.3%) 반등" },
     { name: "Data", mark: "Data", bg: "#1f6f4a", fg: "#ffffff", note: "Data — 시청 유지율·조회율·연간권 판매 추이(-22%) 등 핵심 정량 데이터 교차 분석" },
-    { name: "Reels", mark: "Reels", bg: "#d62976", fg: "#ffffff", note: "유튜브 숏폼 채널 ‘스별’ 데이터 분석 → 조회수 증가 — 이탈 구간 진단 및 활성 시간대 업로드로 평균 조회수 2,220회→31,300회(14배+), 총 197만 회+ 성장" },
+    { name: "Reels", mark: "Reels", bg: "#d62976", fg: "#ffffff", note: "유튜브 숏폼 채널 ‘스별’ 데이터 분석 → 조회수 증가 — 이탈 구간 진단 및 활성 시간대 업로드로 평균 2,220회→31,300회(총 197만 회+) 및 브랜드 광고(10.4만 회) 협업" },
     { name: "Survey", mark: "Survey", bg: "#3b5bdb", fg: "#ffffff", note: "숏폼마케팅 ‘이십세기’ 채널 리브랜딩 — 20대 30명 자체 설문(97% 소외감 공감)으로 ‘이십춘기’ 재정립, 유튜브 조회수 43,364회(KPI 271%) 달성" },
     { name: "MD", mark: "MD", bg: "#e0613a", fg: "#ffffff", note: "MD — B2C 4대 페르소나 공동구매 및 미용실·카페 B2B 현장 시연으로 5주 매출 1,536,500원(143%) 달성" }
   ];
@@ -1198,9 +1232,9 @@
     {
       id: "f1", tabLabel: "후원사 촬영 기준", tabTitle: "후원사 촬영 컨셉 혼선",
       bullets: [
-        "<b>원인:</b> 촬영 기준을 구두로만 공유해 연출 방향 혼선",
-        "<b>해결:</b> 3개사 제품별 소구점 가이드 문서화 및 재촬영 리드",
-        "<b>결과:</b> 마사지기 후원사 ‘공식 홍보 콘텐츠 채택’ 회신 수령"
+        "<b>원인:</b> 첫 촬영 결과물이 기대에 미치지 못하고 구두 기준 공유로 연출 방향 혼선",
+        "<b>해결:</b> 3개사 제품별 촬영·소구점 가이드를 새롭게 문서화하고 팀원들과 기준 재정비 후 재촬영 리드",
+        "<b>결과:</b> 식음료 후원사 내부의 긍정적인 반응 확보"
       ]
     },
     {
@@ -1231,9 +1265,9 @@
 
   const PROJECTS = [
     {
-      id: "sbyeol", iconKey: "sbyeol", badge: "동아리 · 채널 기획·운영", period: "2025.10 – 현재",
+      id: "sbyeol", iconKey: "sbyeol", badge: "유튜브 ‘스포츠 별별 이야기’ · 데이터 최적화 및 광고 협업", period: "2025.10 – 현재",
       name: "유튜브 숏폼 채널 ‘스별’", shortName: "유튜브 숏폼 채널 ‘스별’",
-      folderSub: "총 197만+ 조회", tag: "노출 258.8배",
+      folderSub: "총 197만+ · 광고 10.4만", tag: "노출 258.8배",
       folderLight: "#ec754f", folderDark: "#d4562f", folderBack: "#a73e1d",
       summaryBullets: [
         "<b>상황:</b> 초반 14개 영상 평균 2,220회(총 31,118회)·조회율 68.28% 정체",
@@ -1270,7 +1304,16 @@
       retro: [
         "영상 수가 4.4배 늘면서도 평균 31,300회(14배+)를 유지한 비결은 매 영상 지표의 즉시 반영 루프였습니다.",
         "향후 숏폼 유입 시청자의 커뮤니티·롱폼 전환 퍼널을 추가 테스트할 계획입니다."
-      ]
+      ],
+      extraTrack: {
+        title: "기업 광고 콘텐츠 제작 및 광고주 커뮤니케이션",
+        outcome: "틱톡 롱폼 예능 광고 약 10만 4천 회 조회",
+        bullets: [
+          "<b>광고 협업:</b> 모바일 야구 게임 *‘마구마구’* 및 틱톡 롱폼 예능 *‘티키타카티키타카토크쇼’*의 광고 제안을 받아 브랜드 콘텐츠를 기획·제작했습니다.",
+          "<b>운영 및 커뮤니케이션:</b> 광고주가 전달한 가이드라인과 필수 문구를 확인해 영상에 반영하고, 채널 성격과 시청자층을 고려해 콘텐츠를 구성했습니다. 광고 초안 공유 후 수정 요청 반영과 최종 검수·승인 과정을 거쳐 게시했습니다.",
+          "<b>핵심 성과:</b> 틱톡 롱폼 예능 광고 영상 [약 10만 4천 회] 조회수를 기록하며 광고주 요구사항과 채널 특성을 함께 고려한 브랜드 콘텐츠 제작 경험을 확보했습니다."
+        ]
+      }
     },
     {
       id: "kat44", iconKey: "kat44", badge: "대외활동 · KAT 44기 숏폼마케팅", period: "2025.06 – 2025.08",
@@ -1357,9 +1400,9 @@
       ]
     },
     {
-      id: "epl-goldenbell", iconKey: "epl", badge: "동아리 · TRIZE’S 부회장", period: "2025.03 – 2026.03",
+      id: "epl-goldenbell", iconKey: "epl", badge: "동아리 · TRIZE’S 부회장 (기획·홍보 담당)", period: "2025.03 – 2026.03",
       name: "EPL 골든벨 3단계 몰입 설계", shortName: "EPL 골든벨",
-      folderSub: "탈락 없는 3단계", tag: "탈락 없음",
+      folderSub: "탈락 없는 3단계 · 후원 협업", tag: "탈락 없음",
       folderLight: "#d89f54", folderDark: "#bd8133", folderBack: "#93601f",
       summaryBullets: [
         "<b>상황:</b> 이전 KBO 골든벨의 오답 즉시 탈락제·일방향 진행으로 후반부 몰입 급락",
@@ -1396,7 +1439,16 @@
       retro: [
         "현장 관찰과 참가자 피드백을 구조화해 다음 기획의 의사결정 근거로 연결하는 루프를 정립했습니다.",
         "오답 탈락제 폐지와 성적 무관 럭키드로우 결합으로 후속 아마추어 농구대회까지 이어지는 운영 원칙을 세웠습니다."
-      ]
+      ],
+      extraTrack: {
+        title: "기업 후원 제안 및 브랜드별 홍보 콘텐츠 기획",
+        outcome: "후원사별 맞춤 제작 · 식음료 홍보 영상 긍정 반응",
+        bullets: [
+          "<b>제안 및 협업:</b> EPL 골든벨 행사를 위한 *기업 후원 제안서 작성* 및 후원사 발굴·커뮤니케이션을 담당했습니다.",
+          "<b>콘텐츠 기획 및 실행:</b> 행사 목적과 후원사별 제품 특성을 고려해 홍보 콘텐츠를 기획했습니다. 첫 촬영 결과물이 기대에 미치지 못하자 *제품별 촬영 가이드*를 새롭게 작성하고 팀원들과 촬영 기준을 재정비해 재촬영을 진행했습니다.",
+          "<b>핵심 성과:</b> 후원사별 요구사항을 반영한 홍보 콘텐츠 제작 및 협업을 진행했으며, 완성된 식음료 홍보 영상에 대해 [후원사 내부의 긍정적인 반응]을 확보했습니다."
+        ]
+      }
     },
     {
       id: "growth-report", iconKey: "growth", badge: "팀프로젝트 · 캡스톤 특별상", period: "2026.03 – 2026.06",
@@ -1685,6 +1737,20 @@
     mount.innerHTML = orderedProjects.map((p, idx) => {
       const tone = idx % 2 === 0 ? "paper" : "night";
       const td = p.teardown;
+      const extraHTML = p.extraTrack ? `
+        <div class="case-sub-grid" data-ink>
+          <div class="case-sub-head">
+            ${p.extraTrack.eyebrow ? `<div class="mgn-hand" style="font-size:14px;"><span class="mgn-write">${p.extraTrack.eyebrow}</span></div>` : ""}
+            <h3 class="mgn-display case-sub-title">${p.extraTrack.title}</h3>
+            <div class="case-sub-outcome">${p.extraTrack.outcome}</div>
+          </div>
+          <div class="case-sub-body">
+            <ul class="b-list">
+              ${p.extraTrack.bullets.map((b, bi) => `<li>${parseMarkedHTML(b, 500 + idx * 10 + bi * 2)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>` : "";
+
       return `
         <section class="mgn-sheet mgn-case-wrap" data-tone="${tone}" data-sheet="case-${p.id}" data-label="${p.shortName}">
           ${tone === "night" ? '<div class="mgn-sheet-bg" data-morph="true"></div>' : ""}
@@ -1791,6 +1857,8 @@
                 </div>
               </div>
             </div>
+
+            ${extraHTML}
 
             <div class="evidence-row-section">
               <div class="ev-single-row" data-cols="${p.photos.length}">
